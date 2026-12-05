@@ -1,0 +1,356 @@
+{
+  "schema_version": 1,
+  "id": "org.streamext.community-resolver-pack",
+  "name": "Community Multi-Platform Pack",
+  "description": "Community manifest mapping public live stream domains to a compatible Streamlink resolver API.",
+  "maintainer": "community",
+  "updated_at": "2026-12-05T15:10:00Z",
+  "resolver": {
+    "type": "tuner_backend",
+    "endpoint_base_url": "http://localhost:8000/api/v1",
+    "requires_user_token": false
+  },
+  "providers": [
+    {
+      "slug": "youtube",
+      "name": "YouTube",
+      "plugin_name": "youtube",
+      "icon_url": "https://www.google.com/s2/favicons?domain=youtube.com&sz=128",
+      "accent_color": "#EF4444",
+      "domains": ["youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"],
+      "url_hint": "https://www.youtube.com/@channel/live",
+      "watch_url_strategy": {
+        "type": "append_suffix",
+        "version": 1,
+        "suffix": "/live",
+        "template": null
+      },
+      "capabilities": {
+        "url_match": true,
+        "channel_resolve": true,
+        "metadata": true,
+        "live_check": true,
+        "extract": true,
+        "playback": true,
+        "auth_config": true
+      },
+      "has_reliable_offline_signal": false,
+      "config_schema": {
+        "schema_version": 1,
+        "fields": [
+          {
+            "key": "http_cookie",
+            "label": "Cookie YouTube",
+            "type": "password",
+            "required": false,
+            "secret": true,
+            "description": "Opsional. Tempel header Cookie sesi YouTube kamu kalau jaringan kena verifikasi anti-bot.",
+            "help": "Opsional. Tempel header Cookie sesi YouTube kamu kalau jaringan kena verifikasi anti-bot."
+          }
+        ]
+      },
+      "notes": "YouTube kadang meminta verifikasi anti-bot (LOGIN_REQUIRED) di jaringan tertentu. Hubungkan Cookie YouTube di Atur koneksi bila diperlukan."
+    },
+    {
+      "slug": "twitch",
+      "name": "Twitch",
+      "plugin_name": "twitch",
+      "icon_url": "https://www.google.com/s2/favicons?domain=twitch.tv&sz=128",
+      "accent_color": "#C084FC",
+      "domains": ["twitch.tv", "www.twitch.tv", "m.twitch.tv", "player.twitch.tv", "clips.twitch.tv"],
+      "url_hint": "https://www.twitch.tv/channelname",
+      "watch_url_strategy": {
+        "type": "exact",
+        "version": 1,
+        "suffix": null,
+        "template": null
+      },
+      "capabilities": {
+        "url_match": true,
+        "channel_resolve": true,
+        "metadata": true,
+        "live_check": true,
+        "extract": true,
+        "playback": false,
+        "auth_config": true
+      },
+      "has_reliable_offline_signal": true,
+      "config_schema": {
+        "schema_version": 1,
+        "fields": [
+          { "key": "disable_ads", "label": "Disable Ads", "type": "boolean", "required": false, "secret": false, "default": false },
+          { "key": "disable_hosting", "label": "Disable Hosting", "type": "boolean", "required": false, "secret": false, "default": false },
+          { "key": "disable_reruns", "label": "Disable Reruns", "type": "boolean", "required": false, "secret": false, "default": false },
+          { "key": "low_latency", "label": "Low Latency HLS", "type": "boolean", "required": false, "secret": false, "default": false },
+          {
+            "key": "supported_codecs",
+            "label": "Supported Codecs",
+            "type": "multi_select",
+            "required": false,
+            "secret": false,
+            "default": ["h264"],
+            "options": ["h264", "h265", "av1"]
+          },
+          { "key": "api_header", "label": "Custom API Headers", "type": "key_value_list", "required": false, "secret": true },
+          { "key": "access_token_param", "label": "Access Token Parameters", "type": "key_value_list", "required": false, "secret": true },
+          { "key": "force_client_integrity", "label": "Force Client Integrity", "type": "boolean", "required": false, "secret": false, "default": false },
+          { "key": "purge_client_integrity", "label": "Purge Client Integrity", "type": "boolean", "required": false, "secret": false, "default": false }
+        ]
+      },
+      "notes": "Mendukung pengaturan kualitas, mode latensi rendah, dan opsi akun tambahan."
+    },
+    {
+      "slug": "kick",
+      "name": "Kick",
+      "plugin_name": "kick",
+      "icon_url": "https://www.google.com/s2/favicons?domain=kick.com&sz=128",
+      "accent_color": "#22C55E",
+      "domains": ["kick.com", "www.kick.com"],
+      "url_hint": "https://kick.com/channelname",
+      "watch_url_strategy": {
+        "type": "exact",
+        "version": 1,
+        "suffix": null,
+        "template": null
+      },
+      "capabilities": {
+        "url_match": true,
+        "channel_resolve": true,
+        "metadata": true,
+        "live_check": true,
+        "extract": true,
+        "playback": false,
+        "auth_config": true
+      },
+      "has_reliable_offline_signal": false,
+      "config_schema": {
+        "schema_version": 1,
+        "fields": [
+          { "key": "low_latency", "label": "Low Latency HLS", "type": "boolean", "required": false, "secret": false, "default": false }
+        ]
+      },
+      "notes": "Supports low_latency option; Cloudflare/bot checks map to unknown."
+    },
+    {
+      "slug": "tiktok",
+      "name": "TikTok",
+      "plugin_name": "tiktok",
+      "icon_url": "https://www.google.com/s2/favicons?domain=tiktok.com&sz=128",
+      "accent_color": "#E3E3DF",
+      "domains": ["tiktok.com", "www.tiktok.com"],
+      "url_hint": "https://www.tiktok.com/@username/live",
+      "watch_url_strategy": {
+        "type": "append_suffix",
+        "version": 1,
+        "suffix": "/live",
+        "template": null
+      },
+      "capabilities": {
+        "url_match": true,
+        "channel_resolve": true,
+        "metadata": true,
+        "live_check": true,
+        "extract": true,
+        "playback": false,
+        "auth_config": false
+      },
+      "has_reliable_offline_signal": false,
+      "config_schema": { "schema_version": 1, "fields": [] },
+      "notes": "Menambahkan /live saat mengecek status dan mengambil stream. Varian H.264 lebih stabil pada sebagian decoder."
+    },
+    {
+      "slug": "facebook",
+      "name": "Facebook",
+      "plugin_name": "facebook",
+      "icon_url": "https://www.google.com/s2/favicons?domain=facebook.com&sz=128",
+      "accent_color": "#60A5FA",
+      "domains": ["facebook.com", "www.facebook.com", "m.facebook.com", "fb.gg"],
+      "url_hint": "https://www.facebook.com/pagename",
+      "watch_url_strategy": {
+        "type": "plugin_native",
+        "version": 1,
+        "suffix": null,
+        "template": null
+      },
+      "capabilities": {
+        "url_match": true,
+        "channel_resolve": true,
+        "metadata": true,
+        "live_check": true,
+        "extract": true,
+        "playback": false,
+        "auth_config": false
+      },
+      "has_reliable_offline_signal": true,
+      "config_schema": { "schema_version": 1, "fields": [] },
+      "notes": "Mendukung tautan profil/halaman Facebook (otomatis mendeteksi siaran langsung aktif) maupun tautan video langsung."
+    },
+    {
+      "slug": "bigo",
+      "name": "Bigo Live",
+      "plugin_name": "bigo",
+      "icon_url": "https://www.google.com/s2/favicons?domain=bigo.tv&sz=128",
+      "accent_color": "#A3E635",
+      "domains": ["bigo.tv", "www.bigo.tv"],
+      "url_hint": "https://www.bigo.tv/channelid",
+      "watch_url_strategy": {
+        "type": "exact",
+        "version": 1,
+        "suffix": null,
+        "template": null
+      },
+      "capabilities": {
+        "url_match": true,
+        "channel_resolve": true,
+        "metadata": true,
+        "live_check": true,
+        "extract": true,
+        "playback": false,
+        "auth_config": true
+      },
+      "has_reliable_offline_signal": false,
+      "config_schema": {
+        "schema_version": 1,
+        "fields": [
+          {
+            "key": "http_cookie",
+            "label": "Cookie Bigo Live",
+            "type": "password",
+            "required": false,
+            "secret": true,
+            "description": "Tempel header Cookie sesi bigo.tv."
+          }
+        ]
+      },
+      "notes": "Mendukung tautan profil Bigo Live. Hubungkan Cookie Bigo Live di menu Koneksi jika siaran memerlukan login."
+    },
+    {
+      "slug": "vidio",
+      "name": "Vidio",
+      "plugin_name": "vidio",
+      "icon_url": "https://www.google.com/s2/favicons?domain=vidio.com&sz=128",
+      "accent_color": "#EF4444",
+      "domains": ["vidio.com", "www.vidio.com", "m.vidio.com"],
+      "url_hint": "https://www.vidio.com/live/204-sctv",
+      "watch_url_strategy": {
+        "type": "exact",
+        "version": 1,
+        "suffix": null,
+        "template": null
+      },
+      "capabilities": {
+        "url_match": true,
+        "channel_resolve": true,
+        "metadata": true,
+        "live_check": true,
+        "extract": true,
+        "playback": false,
+        "auth_config": true
+      },
+      "has_reliable_offline_signal": false,
+      "config_schema": {
+        "schema_version": 1,
+        "fields": [
+          {
+            "key": "http_cookie",
+            "label": "Cookie Vidio",
+            "type": "password",
+            "required": false,
+            "secret": true,
+            "description": "Tempel header Cookie sesi vidio.com."
+          },
+          {
+            "key": "x_user_token",
+            "label": "User Token Vidio (Opsional)",
+            "type": "password",
+            "required": false,
+            "secret": true,
+            "description": "Opsional. Header x-user-token dari akun Vidio bila dibutuhkan untuk siaran tertentu."
+          }
+        ]
+      },
+      "notes": "Gunakan tautan siaran langsung dengan format /live/<id>-<nama>. Hubungkan Cookie Vidio di menu Koneksi untuk siaran yang memerlukan login."
+    },
+    {
+      "slug": "bilibili",
+      "name": "Bilibili Live",
+      "plugin_name": "bilibili",
+      "icon_url": "https://www.google.com/s2/favicons?domain=live.bilibili.com&sz=128",
+      "accent_color": "#60A5FA",
+      "domains": ["live.bilibili.com"],
+      "url_hint": "https://live.bilibili.com/123456",
+      "watch_url_strategy": {
+        "type": "exact",
+        "version": 1,
+        "suffix": null,
+        "template": null
+      },
+      "capabilities": {
+        "url_match": true,
+        "channel_resolve": true,
+        "metadata": true,
+        "live_check": true,
+        "extract": true,
+        "playback": false,
+        "auth_config": false
+      },
+      "has_reliable_offline_signal": false,
+      "config_schema": { "schema_version": 1, "fields": [] },
+      "notes": "Matches live.bilibili.com/<room_id> URLs."
+    },
+    {
+      "slug": "chzzk",
+      "name": "CHZZK",
+      "plugin_name": "chzzk",
+      "icon_url": "https://www.google.com/s2/favicons?domain=chzzk.naver.com&sz=128",
+      "accent_color": "#22C55E",
+      "domains": ["chzzk.naver.com"],
+      "url_hint": "https://chzzk.naver.com/live/channelid",
+      "watch_url_strategy": {
+        "type": "exact",
+        "version": 1,
+        "suffix": null,
+        "template": null
+      },
+      "capabilities": {
+        "url_match": true,
+        "channel_resolve": true,
+        "metadata": true,
+        "live_check": true,
+        "extract": true,
+        "playback": false,
+        "auth_config": false
+      },
+      "has_reliable_offline_signal": false,
+      "config_schema": { "schema_version": 1, "fields": [] },
+      "notes": "Normalizes channel IDs to https://chzzk.naver.com/live/<channel_id>."
+    },
+    {
+      "slug": "nimotv",
+      "name": "Nimo TV",
+      "plugin_name": "nimotv",
+      "icon_url": "https://www.google.com/s2/favicons?domain=nimo.tv&sz=128",
+      "accent_color": "#A855F7",
+      "domains": ["nimo.tv", "www.nimo.tv", "m.nimo.tv"],
+      "url_hint": "https://www.nimo.tv/channelname",
+      "watch_url_strategy": {
+        "type": "exact",
+        "version": 1,
+        "suffix": null,
+        "template": null
+      },
+      "capabilities": {
+        "url_match": true,
+        "channel_resolve": true,
+        "metadata": true,
+        "live_check": true,
+        "extract": true,
+        "playback": false,
+        "auth_config": false
+      },
+      "has_reliable_offline_signal": false,
+      "config_schema": { "schema_version": 1, "fields": [] },
+      "notes": "Matches https://www.nimo.tv/<channel> or /live/<id>."
+    }
+  ]
+}

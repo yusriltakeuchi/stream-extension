@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "com.community.public-legal-streams",
+  "name": "Public Test & Science Streams",
+  "description": "Direct HLS/DASH live & reference streams curated by community contributors. No resolver engine required.",
+  "maintainer": "community",
+  "updated_at": "2026-12-05T12:00:00Z",
+  "resolver": {
+    "type": "none"
+  },
+  "streams": [
+    {
+      "id": "nasa-tv-public",
+      "title": "NASA TV Public",
+      "stream_url": "https://ntv1.akamaized.net/hls/live/2014075/NASA-NTV1-HLS/master.m3u8",
+      "stream_type": "hls",
+      "icon_url": "https://www.google.com/s2/favicons?domain=nasa.gov&sz=128",
+      "category": "Science & Space"
+    },
+    {
+      "id": "apple-bipbop-fmp4",
+      "title": "Apple fMP4 Test Stream",
+      "stream_url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8",
+      "stream_type": "hls",
+      "icon_url": "https://www.google.com/s2/favicons?domain=developer.apple.com&sz=128",
+      "category": "Developer Reference"
+    },
+    {
+      "id": "mux-bbb-hls",
+      "title": "Mux Test Broadcast (HLS)",
+      "stream_url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+      "stream_type": "hls",
+      "category": "Developer Reference"
+    }
+  ]
+}
