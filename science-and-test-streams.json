@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "com.community.public-legal-streams",
   "name": "Public Test & Science Streams",
-  "description": "Direct HLS/DASH live & reference streams curated by community contributors. No resolver engine required.",
+  "description": "Direct HLS/DASH live & reference streams curated by community contributors.",
   "maintainer": "community",
   "updated_at": "2026-12-05T12:00:00Z",
   "resolver": {
