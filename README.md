@@ -27,7 +27,7 @@ https://raw.githubusercontent.com/yusriltakeuchi/stream-extension/refs/heads/mai
 
 3. Tap **Sync** — Tuner unlocks **Channels** and **Platforms** automatically for your account.
 
-> **Looking for custom self-hosted platforms without connecting to Tuner's default backend?** See [`tuner-extension-template`](../tuner-extension-template/README.md) for the open-source `remote_addon` starter kit.
+> **Looking for custom self-hosted platforms without connecting to Tuner's default backend?** See [tuner-extension-template](https://github.com/yusriltakeuchi/tuner-extension-template) for the open-source `remote_addon` starter kit.
 
 ---
 
