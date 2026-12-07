@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "org.streamext.community-resolver-pack",
   "name": "Community Multi-Platform Pack",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Community directory of live stream platform sources.",
   "maintainer": "community",
   "icon_url": "https://www.google.com/s2/favicons?domain=youtube.com&sz=128",
@@ -13,7 +13,7 @@
     "configuration_required": false
   },
   "refresh_interval_hours": 24,
-  "updated_at": "2026-12-07T08:10:00Z",
+  "updated_at": "2026-12-07T10:15:00Z",
   "resolver": {
     "type": "tuner_backend",
     "endpoint_base_url": "http://localhost:8000/api/v1",
@@ -27,8 +27,11 @@
       "icon_url": "https://www.google.com/s2/favicons?domain=youtube.com&sz=128",
       "accent_color": "#EF4444",
       "domains": ["youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"],
-      "url_hint": "https://www.youtube.com/@channel/live",
-      "url_examples": ["https://www.youtube.com/@NASA/live"],
+      "url_hint": "https://www.youtube.com/@handle",
+      "url_examples": [
+        "https://www.youtube.com/@NASA",
+        "https://www.youtube.com/@BloombergTV"
+      ],
       "supported_types": ["live", "channel"],
       "watch_url_strategy": {
         "type": "append_suffix",
@@ -69,8 +72,11 @@
       "icon_url": "https://www.google.com/s2/favicons?domain=twitch.tv&sz=128",
       "accent_color": "#C084FC",
       "domains": ["twitch.tv", "www.twitch.tv", "m.twitch.tv", "player.twitch.tv", "clips.twitch.tv"],
-      "url_hint": "https://www.twitch.tv/channelname",
-      "url_examples": ["https://www.twitch.tv/nasa"],
+      "url_hint": "https://www.twitch.tv/username",
+      "url_examples": [
+        "https://www.twitch.tv/nasa",
+        "https://www.twitch.tv/monstercat"
+      ],
       "supported_types": ["live", "channel"],
       "watch_url_strategy": {
         "type": "exact",
@@ -119,7 +125,8 @@
       "icon_url": "https://www.google.com/s2/favicons?domain=kick.com&sz=128",
       "accent_color": "#22C55E",
       "domains": ["kick.com", "www.kick.com"],
-      "url_hint": "https://kick.com/channelname",
+      "url_hint": "https://kick.com/username",
+      "url_examples": ["https://kick.com/kick"],
       "supported_types": ["live", "channel"],
       "watch_url_strategy": {
         "type": "exact",
@@ -152,7 +159,7 @@
       "icon_url": "https://www.google.com/s2/favicons?domain=tiktok.com&sz=128",
       "accent_color": "#E3E3DF",
       "domains": ["tiktok.com", "www.tiktok.com"],
-      "url_hint": "https://www.tiktok.com/@username/live",
+      "url_hint": "https://www.tiktok.com/@username",
       "supported_types": ["live"],
       "watch_url_strategy": {
         "type": "append_suffix",
@@ -208,7 +215,7 @@
       "icon_url": "https://www.google.com/s2/favicons?domain=bigo.tv&sz=128",
       "accent_color": "#A3E635",
       "domains": ["bigo.tv", "www.bigo.tv"],
-      "url_hint": "https://www.bigo.tv/channelid",
+      "url_hint": "https://www.bigo.tv/bigo_id",
       "supported_types": ["live"],
       "watch_url_strategy": {
         "type": "exact",
@@ -248,7 +255,7 @@
       "icon_url": "https://www.google.com/s2/favicons?domain=vidio.com&sz=128",
       "accent_color": "#EF4444",
       "domains": ["vidio.com", "www.vidio.com", "m.vidio.com"],
-      "url_hint": "https://www.vidio.com/live/204-sctv",
+      "url_hint": "https://www.vidio.com/live/123-channel",
       "url_examples": ["https://www.vidio.com/live/204-sctv"],
       "supported_types": ["live"],
       "watch_url_strategy": {
@@ -325,7 +332,7 @@
       "icon_url": "https://www.google.com/s2/favicons?domain=chzzk.naver.com&sz=128",
       "accent_color": "#22C55E",
       "domains": ["chzzk.naver.com"],
-      "url_hint": "https://chzzk.naver.com/live/channelid",
+      "url_hint": "https://chzzk.naver.com/live/channel_id",
       "supported_types": ["live", "channel"],
       "watch_url_strategy": {
         "type": "exact",
@@ -353,7 +360,7 @@
       "icon_url": "https://www.google.com/s2/favicons?domain=nimo.tv&sz=128",
       "accent_color": "#A855F7",
       "domains": ["nimo.tv", "www.nimo.tv", "m.nimo.tv"],
-      "url_hint": "https://www.nimo.tv/channelname",
+      "url_hint": "https://www.nimo.tv/username",
       "supported_types": ["live"],
       "watch_url_strategy": {
         "type": "exact",
