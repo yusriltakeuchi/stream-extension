@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "org.streamext.community-resolver-pack",
   "name": "Community Multi-Platform Pack",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Community directory of live stream platform sources.",
   "maintainer": "community",
   "icon_url": "https://www.google.com/s2/favicons?domain=youtube.com&sz=128",
@@ -17,7 +17,7 @@
     "configuration_required": false
   },
   "refresh_interval_hours": 24,
-  "updated_at": "2026-12-07T11:50:00Z",
+  "updated_at": "2026-12-07T12:42:00Z",
   "resolver": {
     "type": "tuner_backend",
     "endpoint_base_url": "https://api.tuner.web.id/api/v1",
@@ -537,7 +537,10 @@
         "www.nimo.tv",
         "m.nimo.tv"
       ],
-      "url_hint": "https://www.nimo.tv/username",
+      "url_hint": "https://www.nimo.tv/user/123456789",
+      "url_examples": [
+        "https://www.nimo.tv/user/204011243"
+      ],
       "supported_types": [
         "live"
       ],
@@ -561,7 +564,7 @@
         "schema_version": 1,
         "fields": []
       },
-      "notes": "Matches https://www.nimo.tv/<channel> or /live/<id>."
+      "notes": "Matches https://www.nimo.tv/<channel>, /live/<id>, or /user/<id>."
     }
   ]
 }

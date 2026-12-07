@@ -44,7 +44,7 @@ https://raw.githubusercontent.com/yusriltakeuchi/stream-extension/refs/heads/mai
 | **Vidio** | `vidio` | `vidio.com` | `http_cookie`, `x_user_token` *(supports WebView login)* |
 | **Bilibili Live** | `bilibili` | `live.bilibili.com` | None |
 | **CHZZK** | `chzzk` | `chzzk.naver.com` | None |
-| **Nimo TV** | `nimo` | `nimo.tv` | None |
+| **Nimo TV** | `nimotv` | `nimo.tv`, `www.nimo.tv`, `m.nimo.tv` | None |
 
 ---
 

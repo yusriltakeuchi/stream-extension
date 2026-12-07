@@ -57,6 +57,18 @@ jobs:
             printf '%s\n' "${INPUT_NOTES}" > "$NOTES_FILE"
           else
             case "$TAG" in
+              v1.2.1)
+                cat << 'EOF' > "$NOTES_FILE"
+          ## What's Changed in v1.2.1
+
+          ### Nimo TV URL Hint & Format Alignment
+          - **Updated `nimotv` Manifest Metadata**: Changed `url_hint` to `https://www.nimo.tv/user/123456789`, added `url_examples` (`https://www.nimo.tv/user/204011243`), and updated `notes` to reflect support for `/<channel>`, `/live/<id>`, and `/user/<id>`.
+          - **Documentation Fix (`README.md`)**: Fixed Nimo TV slug (`nimo` → `nimotv`) and aligned allowed domains (`nimo.tv`, `www.nimo.tv`, `m.nimo.tv`).
+          - **Manifest Version Bump**: Bumped `version` from `1.2.0` to `1.2.1` (`updated_at`: `2026-12-07T12:42:00Z`).
+
+          **Full Changelog**: https://github.com/yusriltakeuchi/stream-extension/compare/v1.2.0...v1.2.1
+          EOF
+                ;;
               v1.2.0)
                 cat << 'EOF' > "$NOTES_FILE"
           ## What's Changed in v1.2.0
