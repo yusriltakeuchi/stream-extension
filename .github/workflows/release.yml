@@ -2,8 +2,21 @@ name: Publish Release
 
 on:
   push:
-    tags:
-      - 'v*'
+    branches:
+      - main
+    paths:
+      - 'creator-live-platforms.json'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Optional release tag override (defaults to v<version> from creator-live-platforms.json)'
+        required: false
+        default: ''
+      notes:
+        description: 'Optional custom release description'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -18,18 +31,68 @@ jobs:
       - name: Create or update GitHub Release with JSON manifest assets
         env:
           GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ github.event.inputs.tag }}
+          INPUT_NOTES: ${{ github.event.inputs.notes }}
         run: |
-          TAG="${GITHUB_REF_NAME}"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            TAG="${GITHUB_REF_NAME}"
+          elif [ -n "${INPUT_TAG}" ]; then
+            TAG="${INPUT_TAG}"
+          else
+            VERSION="$(python3 -c 'import json; print(json.load(open("creator-live-platforms.json"))["version"].strip())')"
+            TAG="v${VERSION#v}"
+          fi
+
           shopt -s nullglob
           FILES=( *.json )
           if [ ${#FILES[@]} -eq 0 ]; then
             echo "No *.json manifests found"
             exit 1
           fi
+
+          NOTES_FILE="/tmp/release-notes.md"
+          rm -f "$NOTES_FILE"
+
+          if [ -n "${INPUT_NOTES}" ]; then
+            printf '%s\n' "${INPUT_NOTES}" > "$NOTES_FILE"
+          else
+            case "$TAG" in
+              v1.2.0)
+                cat << 'EOF' > "$NOTES_FILE"
+          ## What's Changed in v1.2.0
+
+          ### Highlights
+          - **Declarative Provider `web_login` Support**: Added `web_login` configuration inside `providers` in `creator-live-platforms.json` so Tuner's in-app WebView opens directly to each platform's login flow and captures session cookies into `http_cookie`.
+          - **Manifest Version Bump**: Updated `version` from `1.1.2` to `1.2.0` (`updated_at`: `2026-12-07T11:50:00Z`).
+
+          ### Updated Platforms
+          - **YouTube (`youtube`)**: Added `web_login` (`https://accounts.google.com/ServiceLogin?service=youtube&continue=https%3A%2F%2Fwww.youtube.com`) with `cookie_domains` (`www.youtube.com`, `youtube.com`, `m.youtube.com`) mapped to `http_cookie`.
+          - **Bigo Live (`bigo`)**: Added `web_login` (`https://www.bigo.tv`) with `cookie_domains` (`www.bigo.tv`, `bigo.tv`, `ta.bigo.tv`) mapped to `http_cookie`.
+          - **Vidio (`vidio`)**: Added `web_login` (`https://www.vidio.com/users/login`) with `cookie_domains` (`www.vidio.com`, `vidio.com`, `api.vidio.com`) mapped to `http_cookie`.
+
+          ### Documentation
+          - Updated `README.md` connection config table (`youtube`, `bigo`, `vidio`) to document `http_cookie` and optional `web_login` browser sign-in support.
+
+          **Full Changelog**: https://github.com/yusriltakeuchi/stream-extension/compare/v1.1.2...v1.2.0
+          EOF
+                ;;
+            esac
+          fi
+
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "${FILES[@]}" --clobber
+            if [ -f "$NOTES_FILE" ]; then
+              gh release edit "$TAG" --title "$TAG" --notes-file "$NOTES_FILE"
+            fi
           else
-            gh release create "$TAG" "${FILES[@]}" \
-              --title "$TAG" \
-              --generate-notes
+            CREATE_ARGS=( "$TAG" "${FILES[@]}" --title "$TAG" )
+            if [ "${GITHUB_REF_TYPE}" != "tag" ]; then
+              CREATE_ARGS+=( --target "${GITHUB_SHA}" )
+            fi
+            if [ -f "$NOTES_FILE" ]; then
+              CREATE_ARGS+=( --notes-file "$NOTES_FILE" )
+            else
+              CREATE_ARGS+=( --generate-notes )
+            fi
+            gh release create "${CREATE_ARGS[@]}"
           fi
