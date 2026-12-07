@@ -51,9 +51,16 @@ https://raw.githubusercontent.com/yusriltakeuchi/stream-extension/refs/heads/mai
 <a id="optional-connection-config"></a>
 ## Optional Connection Config
 
-Several platforms include `config_schema` definitions (and optional `web_login` browser sign-in hints) rendered dynamically in **Platforms → Configure Connection**:
+Several platforms include `config_schema` definitions (and optional `web_login` metadata) rendered dynamically in **Platforms → Configure Connection**:
 - Credentials and cookies you enter in Tuner stay encrypted in your user account (`user_provider_accounts`).
 - **Never commit personal cookies or tokens** inside public JSON manifests.
+
+---
+
+<a id="automated-releases"></a>
+## Automated Releases
+
+Pushes to `main` touching [`creator-live-platforms.json`](creator-live-platforms.json) or [`.github/workflows/release.yml`](.github/workflows/release.yml) automatically publish or update the GitHub Release matching `version` (e.g. `v1.2.1`) with `*.json` attached and full changelog notes directly in the release body (no manual git tags required).
 
 ---
 
