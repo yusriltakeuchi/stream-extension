@@ -33,7 +33,7 @@ https://raw.githubusercontent.com/yusriltakeuchi/stream-extension/refs/heads/mai
 
 ## Included Platforms
 
-| Platform | `slug` | Allowed Domains | Optional Auth / Config |
+| Platform | `slug` | Allowed Domains | Connection Config |
 |---|---|---|---|
 | **YouTube** | `youtube` | `youtube.com`, `youtu.be` | `http_cookie` *(anti-bot networks)* |
 | **Twitch** | `twitch` | `twitch.tv`, `player.twitch.tv`, `clips.twitch.tv` | Ad/latency flags, codecs, custom headers/tokens |
