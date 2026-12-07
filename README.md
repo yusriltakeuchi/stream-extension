@@ -35,13 +35,13 @@ https://raw.githubusercontent.com/yusriltakeuchi/stream-extension/refs/heads/mai
 
 | Platform | `slug` | Allowed Domains | Connection Config |
 |---|---|---|---|
-| **YouTube** | `youtube` | `youtube.com`, `youtu.be` | `http_cookie` *(anti-bot networks)* |
+| **YouTube** | `youtube` | `youtube.com`, `youtu.be` | `http_cookie` *(anti-bot networks, supports WebView login)* |
 | **Twitch** | `twitch` | `twitch.tv`, `player.twitch.tv`, `clips.twitch.tv` | Ad/latency flags, codecs, custom headers/tokens |
 | **Kick** | `kick` | `kick.com` | `low_latency` |
 | **TikTok** | `tiktok` | `tiktok.com` | None |
 | **Facebook** | `facebook` | `facebook.com`, `fb.gg` | None |
-| **Bigo Live** | `bigo` | `bigo.tv` | None |
-| **Vidio** | `vidio` | `vidio.com` | `http_cookie`, `x_user_token` |
+| **Bigo Live** | `bigo` | `bigo.tv` | `http_cookie` *(supports WebView login)* |
+| **Vidio** | `vidio` | `vidio.com` | `http_cookie`, `x_user_token` *(supports WebView login)* |
 | **Bilibili Live** | `bilibili` | `live.bilibili.com` | None |
 | **CHZZK** | `chzzk` | `chzzk.naver.com` | None |
 | **Nimo TV** | `nimo` | `nimo.tv` | None |
@@ -51,7 +51,7 @@ https://raw.githubusercontent.com/yusriltakeuchi/stream-extension/refs/heads/mai
 <a id="optional-connection-config"></a>
 ## Optional Connection Config
 
-Several platforms include `config_schema` definitions rendered dynamically in **Platforms → Configure Connection**:
+Several platforms include `config_schema` definitions (and optional `web_login` browser sign-in hints) rendered dynamically in **Platforms → Configure Connection**:
 - Credentials and cookies you enter in Tuner stay encrypted in your user account (`user_provider_accounts`).
 - **Never commit personal cookies or tokens** inside public JSON manifests.
 

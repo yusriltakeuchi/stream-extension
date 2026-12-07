@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "org.streamext.community-resolver-pack",
   "name": "Community Multi-Platform Pack",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "description": "Community directory of live stream platform sources.",
   "maintainer": "community",
   "icon_url": "https://www.google.com/s2/favicons?domain=youtube.com&sz=128",
@@ -17,7 +17,7 @@
     "configuration_required": false
   },
   "refresh_interval_hours": 24,
-  "updated_at": "2026-12-07T09:08:00Z",
+  "updated_at": "2026-12-07T11:50:00Z",
   "resolver": {
     "type": "tuner_backend",
     "endpoint_base_url": "https://api.tuner.web.id/api/v1",
@@ -61,6 +61,16 @@
         "auth_config": true
       },
       "has_reliable_offline_signal": false,
+      "web_login": {
+        "login_url": "https://accounts.google.com/ServiceLogin?service=youtube&continue=https%3A%2F%2Fwww.youtube.com",
+        "cookie_domains": [
+          "https://www.youtube.com",
+          "https://youtube.com",
+          "https://m.youtube.com"
+        ],
+        "cookie_field_key": "http_cookie",
+        "instruction": "Masuk ke akun Google/YouTube kamu di bawah, lalu ketuk \"Simpan Sesi\" di kanan atas."
+      },
       "config_schema": {
         "schema_version": 1,
         "fields": [
@@ -353,6 +363,16 @@
         "auth_config": true
       },
       "has_reliable_offline_signal": false,
+      "web_login": {
+        "login_url": "https://www.bigo.tv",
+        "cookie_domains": [
+          "https://www.bigo.tv",
+          "https://bigo.tv",
+          "https://ta.bigo.tv"
+        ],
+        "cookie_field_key": "http_cookie",
+        "instruction": "Masuk ke akun Bigo Live kamu di bawah, lalu ketuk \"Simpan Sesi\" di kanan atas."
+      },
       "config_schema": {
         "schema_version": 1,
         "fields": [
@@ -402,6 +422,16 @@
         "auth_config": true
       },
       "has_reliable_offline_signal": false,
+      "web_login": {
+        "login_url": "https://www.vidio.com/users/login",
+        "cookie_domains": [
+          "https://www.vidio.com",
+          "https://vidio.com",
+          "https://api.vidio.com"
+        ],
+        "cookie_field_key": "http_cookie",
+        "instruction": "Login ke akun Vidio kamu di bawah, lalu ketuk \"Simpan Sesi\" di kanan atas."
+      },
       "config_schema": {
         "schema_version": 1,
         "fields": [
