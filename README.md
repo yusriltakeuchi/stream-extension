@@ -41,10 +41,10 @@ https://raw.githubusercontent.com/yusriltakeuchi/stream-extension/refs/heads/mai
 | **TikTok** | `tiktok` | `tiktok.com` | None |
 | **Facebook** | `facebook` | `facebook.com`, `fb.gg` | None |
 | **Bigo Live** | `bigo` | `bigo.tv` | None |
-| **Vimeo** | `vimeo` | `vimeo.com`, `player.vimeo.com` | Optional custom HTTP header |
-| **Bilibili** | `bilibili` | `live.bilibili.com`, `bilibili.com` | `SESSDATA` cookie *(higher qualities)* |
-| **Dailymotion** | `dailymotion` | `dailymotion.com`, `dai.ly` | None |
-| **Nimo TV** | `nimo` | `nimo.tv`, `www.nimo.tv` | None |
+| **Vidio** | `vidio` | `vidio.com` | `http_cookie`, `x_user_token` |
+| **Bilibili Live** | `bilibili` | `live.bilibili.com` | None |
+| **CHZZK** | `chzzk` | `chzzk.naver.com` | None |
+| **Nimo TV** | `nimo` | `nimo.tv` | None |
 
 ---
 
