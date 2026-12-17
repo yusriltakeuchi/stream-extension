@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "org.streamext.community-resolver-pack",
   "name": "Community Multi-Platform Pack",
-  "version": "1.2.1",
+  "version": "1.7.0",
   "description": "Community directory of live stream platform sources.",
   "maintainer": "community",
   "icon_url": "https://www.google.com/s2/favicons?domain=youtube.com&sz=128",
@@ -17,7 +17,7 @@
     "configuration_required": false
   },
   "refresh_interval_hours": 24,
-  "updated_at": "2026-12-07T12:42:00Z",
+  "updated_at": "2026-12-17T17:30:00Z",
   "resolver": {
     "type": "tuner_backend",
     "endpoint_base_url": "https://api.tuner.web.id/api/v1",
@@ -85,7 +85,42 @@
           }
         ]
       },
-      "notes": "YouTube kadang meminta verifikasi anti-bot (LOGIN_REQUIRED) di jaringan tertentu. Hubungkan Cookie YouTube di Atur koneksi bila diperlukan."
+      "notes": "YouTube kadang meminta verifikasi anti-bot (LOGIN_REQUIRED) di jaringan tertentu. Hubungkan Cookie YouTube di Atur koneksi bila diperlukan.",
+      "client_meta": {
+        "schema_version": 1,
+        "channel_input": {
+          "mode": "username",
+          "url_template": "https://www.youtube.com/@{username}",
+          "display_template": "youtube.com/@{username}",
+          "uses_at_prefix": true,
+          "example": "channelname",
+          "min_length": 2,
+          "max_length": 100,
+          "reserved_handles": [
+            "watch",
+            "live",
+            "shorts",
+            "feed",
+            "results",
+            "channel",
+            "c",
+            "user"
+          ],
+          "extra_path_suffixes": [
+            "/live"
+          ],
+          "strip_path_prefixes": []
+        },
+        "connection_hint": {
+          "id": "Tambahkan Cookie YouTube bila jaringan kena verifikasi anti-bot",
+          "en": "Add a YouTube Cookie if your network hits anti-bot checks"
+        },
+        "notes": {
+          "id": "Terkadang platform meminta verifikasi akun di jaringan tertentu. Kamu bisa menambahkan Cookie YouTube di menu Konfigurasi.",
+          "en": "Some networks may ask for account verification. You can add a YouTube Cookie in Connection Settings."
+        },
+        "sort_priority": 30
+      }
     },
     {
       "slug": "twitch",
@@ -207,7 +242,41 @@
           }
         ]
       },
-      "notes": "Mendukung pengaturan kualitas, mode latensi rendah, dan opsi akun tambahan."
+      "notes": "Mendukung pengaturan kualitas, mode latensi rendah, dan opsi akun tambahan.",
+      "client_meta": {
+        "schema_version": 1,
+        "channel_input": {
+          "mode": "username",
+          "url_template": "https://www.twitch.tv/{username}",
+          "display_template": "twitch.tv/{username}",
+          "uses_at_prefix": false,
+          "example": "username",
+          "min_length": 2,
+          "max_length": 100,
+          "reserved_handles": [
+            "videos",
+            "video",
+            "clip",
+            "clips",
+            "directory",
+            "settings",
+            "downloads",
+            "search",
+            "login"
+          ],
+          "extra_path_suffixes": [],
+          "strip_path_prefixes": []
+        },
+        "connection_hint": {
+          "id": "Atur kualitas codec, low latency, dan header akun",
+          "en": "Configure codec quality, low latency, and account headers"
+        },
+        "notes": {
+          "id": "Mendukung pengaturan kualitas, mode latensi rendah, dan opsi akun tambahan.",
+          "en": "Supports quality settings, low-latency mode, and extra account options."
+        },
+        "sort_priority": 40
+      }
     },
     {
       "slug": "kick",
@@ -256,7 +325,38 @@
           }
         ]
       },
-      "notes": "Supports low_latency option; Cloudflare/bot checks map to unknown."
+      "notes": "Supports low_latency option; Cloudflare/bot checks map to unknown.",
+      "client_meta": {
+        "schema_version": 1,
+        "channel_input": {
+          "mode": "username",
+          "url_template": "https://kick.com/{username}",
+          "display_template": "kick.com/{username}",
+          "uses_at_prefix": false,
+          "example": "username",
+          "min_length": 2,
+          "max_length": 100,
+          "reserved_handles": [
+            "video",
+            "clips",
+            "categories",
+            "following",
+            "browse",
+            "search"
+          ],
+          "extra_path_suffixes": [],
+          "strip_path_prefixes": []
+        },
+        "connection_hint": {
+          "id": "Atur mode low latency HLS",
+          "en": "Configure low-latency HLS mode"
+        },
+        "notes": {
+          "id": "Mendukung mode low latency HLS. Hubungkan kredensial bila siaran memerlukan login.",
+          "en": "Supports low-latency HLS mode. Connect credentials if a stream requires login."
+        },
+        "sort_priority": 50
+      }
     },
     {
       "slug": "tiktok",
@@ -292,7 +392,37 @@
         "schema_version": 1,
         "fields": []
       },
-      "notes": "Menambahkan /live saat mengecek status dan mengambil stream. Varian H.264 lebih stabil pada sebagian decoder."
+      "notes": "Menambahkan /live saat mengecek status dan mengambil stream. Varian H.264 lebih stabil pada sebagian decoder.",
+      "client_meta": {
+        "schema_version": 1,
+        "channel_input": {
+          "mode": "username",
+          "url_template": "https://www.tiktok.com/@{username}",
+          "display_template": "tiktok.com/@{username}",
+          "uses_at_prefix": true,
+          "example": "username",
+          "min_length": 2,
+          "max_length": 100,
+          "reserved_handles": [
+            "live",
+            "discover",
+            "explore",
+            "following",
+            "foryou",
+            "upload",
+            "login"
+          ],
+          "extra_path_suffixes": [
+            "/live"
+          ],
+          "strip_path_prefixes": []
+        },
+        "notes": {
+          "id": "Status live dicek otomatis melalui halaman /live. Jika video patah-patah, pilih kualitas H.264.",
+          "en": "Live status is checked automatically via /live. If playback stutters, choose an H.264 quality."
+        },
+        "sort_priority": 100
+      }
     },
     {
       "slug": "facebook",
@@ -331,7 +461,46 @@
         "schema_version": 1,
         "fields": []
       },
-      "notes": "Mendukung tautan profil/halaman Facebook (otomatis mendeteksi siaran langsung aktif) maupun tautan video langsung."
+      "notes": "Mendukung tautan profil/halaman Facebook (otomatis mendeteksi siaran langsung aktif) maupun tautan video langsung.",
+      "client_meta": {
+        "schema_version": 1,
+        "channel_input": {
+          "mode": "username",
+          "url_template": "https://www.facebook.com/{username}",
+          "display_template": "facebook.com/{username}",
+          "uses_at_prefix": false,
+          "example": "pagename",
+          "min_length": 2,
+          "max_length": 100,
+          "reserved_handles": [
+            "watch",
+            "video",
+            "videos",
+            "reel",
+            "reels",
+            "share",
+            "login",
+            "groups",
+            "events",
+            "marketplace",
+            "profile.php",
+            "sharer.php",
+            "gaming"
+          ],
+          "extra_path_suffixes": [
+            "/live",
+            "/live_videos"
+          ],
+          "strip_path_prefixes": [
+            "/gaming"
+          ]
+        },
+        "notes": {
+          "id": "Mendukung tautan profil/halaman Facebook (otomatis mendeteksi siaran langsung aktif) maupun tautan video langsung.",
+          "en": "Supports Facebook profile/page links (auto-detects active live streams) as well as direct video links."
+        },
+        "sort_priority": 100
+      }
     },
     {
       "slug": "bigo",
@@ -386,7 +555,37 @@
           }
         ]
       },
-      "notes": "Mendukung tautan profil Bigo Live. Hubungkan Cookie Bigo Live di menu Koneksi jika siaran memerlukan login."
+      "notes": "Mendukung tautan profil Bigo Live. Hubungkan Cookie Bigo Live di menu Koneksi jika siaran memerlukan login.",
+      "client_meta": {
+        "schema_version": 1,
+        "channel_input": {
+          "mode": "username",
+          "url_template": "https://www.bigo.tv/{username}",
+          "display_template": "bigo.tv/{username}",
+          "uses_at_prefix": false,
+          "example": "bigo_id",
+          "min_length": 1,
+          "max_length": 100,
+          "reserved_handles": [
+            "games",
+            "show",
+            "search",
+            "login",
+            "user"
+          ],
+          "extra_path_suffixes": [],
+          "strip_path_prefixes": []
+        },
+        "connection_hint": {
+          "id": "Masuk atau tempel Cookie sesi untuk membuka siaran Bigo Live",
+          "en": "Sign in or paste session Cookie to unlock Bigo Live streams"
+        },
+        "notes": {
+          "id": "Mendukung tautan profil Bigo Live. Hubungkan sesi akun atau Cookie Bigo Live di menu Koneksi jika siaran memerlukan login.",
+          "en": "Supports Bigo Live profile links. Connect an account session or Bigo Live Cookie in Connections if the stream requires login."
+        },
+        "sort_priority": 10
+      }
     },
     {
       "slug": "vidio",
@@ -453,7 +652,22 @@
           }
         ]
       },
-      "notes": "Gunakan tautan siaran langsung dengan format /live/<id>-<nama>. Hubungkan Cookie Vidio di menu Koneksi untuk siaran yang memerlukan login."
+      "notes": "Gunakan tautan siaran langsung dengan format /live/<id>-<nama>. Hubungkan Cookie Vidio di menu Koneksi untuk siaran yang memerlukan login.",
+      "client_meta": {
+        "schema_version": 1,
+        "channel_input": {
+          "mode": "url_only"
+        },
+        "connection_hint": {
+          "id": "Masuk atau tempel Cookie/token untuk siaran Vidio yang butuh login",
+          "en": "Sign in or paste Cookie/token for Vidio streams requiring login"
+        },
+        "notes": {
+          "id": "Gunakan tautan siaran langsung dengan format /live/<id>-<nama>. Hubungkan sesi akun atau Cookie Vidio di menu Koneksi untuk siaran yang memerlukan login.",
+          "en": "Use live stream links formatted as /live/<id>-<name>. Connect an account session or Vidio Cookie in Connections for login-gated streams."
+        },
+        "sort_priority": 20
+      }
     },
     {
       "slug": "bilibili",
@@ -488,7 +702,18 @@
         "schema_version": 1,
         "fields": []
       },
-      "notes": "Matches live.bilibili.com/<room_id> URLs."
+      "notes": "Matches live.bilibili.com/<room_id> URLs.",
+      "client_meta": {
+        "schema_version": 1,
+        "channel_input": {
+          "mode": "url_only"
+        },
+        "notes": {
+          "id": "Mendukung tautan siaran live.bilibili.com/<room_id>.",
+          "en": "Matches live.bilibili.com/<room_id> live URLs."
+        },
+        "sort_priority": 100
+      }
     },
     {
       "slug": "chzzk",
@@ -524,7 +749,18 @@
         "schema_version": 1,
         "fields": []
       },
-      "notes": "Normalizes channel IDs to https://chzzk.naver.com/live/<channel_id>."
+      "notes": "Normalizes channel IDs to https://chzzk.naver.com/live/<channel_id>.",
+      "client_meta": {
+        "schema_version": 1,
+        "channel_input": {
+          "mode": "url_only"
+        },
+        "notes": {
+          "id": "Menormalkan ID channel ke https://chzzk.naver.com/live/<channel_id>.",
+          "en": "Normalizes channel IDs to https://chzzk.naver.com/live/<channel_id>."
+        },
+        "sort_priority": 100
+      }
     },
     {
       "slug": "nimotv",
@@ -564,7 +800,1326 @@
         "schema_version": 1,
         "fields": []
       },
-      "notes": "Matches https://www.nimo.tv/<channel>, /live/<id>, or /user/<id>."
+      "notes": "Matches https://www.nimo.tv/<channel>, /live/<id>, or /user/<id>.",
+      "client_meta": {
+        "schema_version": 1,
+        "channel_input": {
+          "mode": "username",
+          "url_template": "https://www.nimo.tv/{username}",
+          "display_template": "nimo.tv/{username}",
+          "uses_at_prefix": false,
+          "example": "username",
+          "min_length": 2,
+          "max_length": 100,
+          "reserved_handles": [
+            "live",
+            "user",
+            "game",
+            "games",
+            "search",
+            "lives"
+          ],
+          "extra_path_suffixes": [],
+          "strip_path_prefixes": []
+        },
+        "notes": {
+          "id": "Mendukung tautan https://www.nimo.tv/<channel>, /live/<id>, atau /user/<id>.",
+          "en": "Matches https://www.nimo.tv/<channel>, /live/<id>, or /user/<id>."
+        },
+        "sort_priority": 100
+      }
+    },
+    {
+      "slug": "soop",
+      "name": "SOOP",
+      "plugin_name": "soop",
+      "icon_url": "https://www.google.com/s2/favicons?domain=sooplive.com&sz=128",
+      "accent_color": "#F97316",
+      "domains": [
+        "play.sooplive.com",
+        "play.sooplive.co.kr",
+        "play.afreecatv.com"
+      ],
+      "url_hint": "https://play.sooplive.com/{username}",
+      "url_examples": [
+        "https://play.sooplive.com/streamer"
+      ],
+      "supported_types": [
+        "live",
+        "channel"
+      ],
+      "watch_url_strategy": {
+        "type": "exact",
+        "version": 1,
+        "suffix": null,
+        "template": null
+      },
+      "capabilities": {
+        "url_match": true,
+        "channel_resolve": true,
+        "metadata": true,
+        "live_check": true,
+        "extract": true,
+        "playback": false,
+        "auth_config": true
+      },
+      "has_reliable_offline_signal": false,
+      "config_schema": {
+        "schema_version": 1,
+        "fields": [
+          {
+            "key": "username",
+            "label": "Username SOOP (Opsional)",
+            "type": "text",
+            "required": false,
+            "secret": false,
+            "description": "Opsional. Isi bersama password akun SOOP bila siaran memerlukan login."
+          },
+          {
+            "key": "password",
+            "label": "Password Akun SOOP (Opsional)",
+            "type": "password",
+            "required": false,
+            "secret": true,
+            "description": "Opsional. Password akun SOOP untuk siaran yang memerlukan login."
+          },
+          {
+            "key": "stream_password",
+            "label": "Password Siaran (Opsional)",
+            "type": "password",
+            "required": false,
+            "secret": true,
+            "description": "Opsional. Isi bila siaran SOOP dikunci dengan password."
+          }
+        ]
+      },
+      "notes": "Mendukung tautan siaran play.sooplive.com/<channel>. Username dan password akun bersifat opsional untuk siaran tertentu; isi password siaran bila siaran dikunci.",
+      "client_meta": {
+        "schema_version": 1,
+        "channel_input": {
+          "mode": "username",
+          "url_template": "https://play.sooplive.com/{username}",
+          "display_template": "play.sooplive.com/{username}",
+          "uses_at_prefix": false,
+          "example": "channel",
+          "min_length": 2,
+          "max_length": 100,
+          "reserved_handles": [
+            "login",
+            "search"
+          ],
+          "extra_path_suffixes": [],
+          "strip_path_prefixes": []
+        },
+        "connection_hint": {
+          "id": "Masuk atau tempel Cookie SOOP untuk siaran yang memerlukan login",
+          "en": "Sign in or paste a SOOP Cookie for streams that require login"
+        },
+        "notes": {
+          "id": "Mendukung tautan siaran play.sooplive.com/<channel>. Username dan password akun bersifat opsional untuk siaran tertentu; isi password siaran bila siaran dikunci.",
+          "en": "Supports play.sooplive.com/<channel> stream links. Account username and password are optional for certain streams; fill in the stream password if the stream is locked."
+        },
+        "sort_priority": 60
+      }
+    },
+    {
+      "slug": "dailymotion",
+      "name": "Dailymotion",
+      "plugin_name": "dailymotion",
+      "icon_url": "https://www.google.com/s2/favicons?domain=dailymotion.com&sz=128",
+      "accent_color": "#3B82F6",
+      "domains": [
+        "dailymotion.com",
+        "www.dailymotion.com",
+        "lequipe.fr",
+        "www.lequipe.fr"
+      ],
+      "url_hint": "https://www.dailymotion.com/{username}",
+      "url_examples": [
+        "https://www.dailymotion.com/SomeCreator",
+        "https://www.dailymotion.com/live/x8abc"
+      ],
+      "supported_types": [
+        "live",
+        "channel"
+      ],
+      "watch_url_strategy": {
+        "type": "exact",
+        "version": 1,
+        "suffix": null,
+        "template": null
+      },
+      "capabilities": {
+        "url_match": true,
+        "channel_resolve": true,
+        "metadata": true,
+        "live_check": true,
+        "extract": true,
+        "playback": false,
+        "auth_config": false
+      },
+      "has_reliable_offline_signal": false,
+      "config_schema": {
+        "schema_version": 1,
+        "fields": []
+      },
+      "notes": "Mendukung tautan profil Dailymotion, /live/<id>, /video/<id>, dan halaman lequipe.fr/tv. Status siaran dicek otomatis.",
+      "client_meta": {
+        "schema_version": 1,
+        "channel_input": {
+          "mode": "username",
+          "url_template": "https://www.dailymotion.com/{username}",
+          "display_template": "dailymotion.com/{username}",
+          "uses_at_prefix": false,
+          "example": "channelname",
+          "min_length": 2,
+          "max_length": 100,
+          "reserved_handles": [
+            "embed",
+            "video",
+            "live",
+            "player",
+            "search",
+            "login",
+            "signin",
+            "signup",
+            "settings",
+            "upload"
+          ],
+          "extra_path_suffixes": [],
+          "strip_path_prefixes": []
+        },
+        "notes": {
+          "id": "Mendukung tautan profil Dailymotion, /live/<id>, /video/<id>, dan halaman lequipe.fr/tv. Status siaran dicek otomatis.",
+          "en": "Supports Dailymotion profile links, /live/<id>, /video/<id>, and lequipe.fr/tv pages. Live status is checked automatically."
+        },
+        "sort_priority": 100
+      }
+    },
+    {
+      "slug": "twitcasting",
+      "name": "TwitCasting",
+      "plugin_name": "twitcasting",
+      "icon_url": "https://www.google.com/s2/favicons?domain=twitcasting.tv&sz=128",
+      "accent_color": "#38BDF8",
+      "domains": [
+        "twitcasting.tv"
+      ],
+      "url_hint": "https://twitcasting.tv/{username}",
+      "url_examples": [
+        "https://twitcasting.tv/streamer"
+      ],
+      "supported_types": [
+        "live",
+        "channel"
+      ],
+      "watch_url_strategy": {
+        "type": "exact",
+        "version": 1,
+        "suffix": null,
+        "template": null
+      },
+      "capabilities": {
+        "url_match": true,
+        "channel_resolve": true,
+        "metadata": true,
+        "live_check": true,
+        "extract": true,
+        "playback": false,
+        "auth_config": true
+      },
+      "has_reliable_offline_signal": false,
+      "config_schema": {
+        "schema_version": 1,
+        "fields": [
+          {
+            "key": "password",
+            "label": "Password Siaran (Opsional)",
+            "type": "password",
+            "required": false,
+            "secret": true,
+            "description": "Opsional. Dikirim sebagai hash ke stream TwitCasting yang terkunci."
+          }
+        ]
+      },
+      "notes": "Mendukung tautan twitcasting.tv/<channel>. Isi password siaran hanya jika siaran dikunci.",
+      "client_meta": {
+        "schema_version": 1,
+        "channel_input": {
+          "mode": "username",
+          "url_template": "https://twitcasting.tv/{username}",
+          "display_template": "twitcasting.tv/{username}",
+          "uses_at_prefix": false,
+          "example": "channel",
+          "min_length": 1,
+          "max_length": 100,
+          "reserved_handles": [
+            "login",
+            "search"
+          ],
+          "extra_path_suffixes": [],
+          "strip_path_prefixes": []
+        },
+        "connection_hint": {
+          "id": "Isi password siaran hanya jika siaran TwitCasting dikunci",
+          "en": "Fill in the stream password only if the TwitCasting stream is locked"
+        },
+        "notes": {
+          "id": "Mendukung tautan twitcasting.tv/<channel>. Isi password siaran hanya jika siaran dikunci.",
+          "en": "Supports twitcasting.tv/<channel> links. Fill in the stream password only if the stream is locked."
+        },
+        "sort_priority": 70
+      }
+    },
+    {
+      "slug": "vkvideolive",
+      "name": "VK Video Live",
+      "plugin_name": "vkvideolive",
+      "icon_url": "https://www.google.com/s2/favicons?domain=vkvideo.ru&sz=128",
+      "accent_color": "#3B82F6",
+      "domains": [
+        "live.vkvideo.ru",
+        "live.vkplay.ru",
+        "vkplay.live"
+      ],
+      "url_hint": "https://live.vkvideo.ru/{username}",
+      "url_examples": [
+        "https://live.vkvideo.ru/streamer",
+        "https://vkplay.live/streamer"
+      ],
+      "supported_types": [
+        "live",
+        "channel"
+      ],
+      "watch_url_strategy": {
+        "type": "exact",
+        "version": 1,
+        "suffix": null,
+        "template": null
+      },
+      "capabilities": {
+        "url_match": true,
+        "channel_resolve": true,
+        "metadata": true,
+        "live_check": true,
+        "extract": true,
+        "playback": false,
+        "auth_config": false
+      },
+      "has_reliable_offline_signal": false,
+      "config_schema": {
+        "schema_version": 1,
+        "fields": []
+      },
+      "notes": "Mendukung tautan live.vkvideo.ru/<channel> (juga live.vkplay.ru dan vkplay.live). Status siaran dicek otomatis.",
+      "client_meta": {
+        "schema_version": 1,
+        "channel_input": {
+          "mode": "username",
+          "url_template": "https://live.vkvideo.ru/{username}",
+          "display_template": "live.vkvideo.ru/{username}",
+          "uses_at_prefix": false,
+          "example": "channel",
+          "min_length": 2,
+          "max_length": 100,
+          "reserved_handles": [
+            "record",
+            "search",
+            "login",
+            "categories",
+            "settings"
+          ],
+          "extra_path_suffixes": [],
+          "strip_path_prefixes": []
+        },
+        "notes": {
+          "id": "Mendukung tautan live.vkvideo.ru/<channel> (juga live.vkplay.ru dan vkplay.live). Status siaran dicek otomatis.",
+          "en": "Supports live.vkvideo.ru/<channel> links (also live.vkplay.ru and vkplay.live). Live status is checked automatically."
+        },
+        "sort_priority": 80
+      }
+    },
+    {
+      "slug": "dlive",
+      "name": "DLive",
+      "plugin_name": "dlive",
+      "icon_url": "https://www.google.com/s2/favicons?domain=dlive.tv&sz=128",
+      "accent_color": "#FACC15",
+      "domains": [
+        "dlive.tv",
+        "www.dlive.tv"
+      ],
+      "url_hint": "https://dlive.tv/{username}",
+      "url_examples": [
+        "https://dlive.tv/streamer",
+        "https://dlive.tv/p/abc123"
+      ],
+      "supported_types": [
+        "live",
+        "channel"
+      ],
+      "watch_url_strategy": {
+        "type": "exact",
+        "version": 1,
+        "suffix": null,
+        "template": null
+      },
+      "capabilities": {
+        "url_match": true,
+        "channel_resolve": true,
+        "metadata": true,
+        "live_check": true,
+        "extract": true,
+        "playback": false,
+        "auth_config": false
+      },
+      "has_reliable_offline_signal": false,
+      "config_schema": {
+        "schema_version": 1,
+        "fields": []
+      },
+      "notes": "Mendukung tautan kanal dlive.tv/<channel> dan VOD /p/<id>. Status siaran dicek otomatis.",
+      "client_meta": {
+        "schema_version": 1,
+        "channel_input": {
+          "mode": "username",
+          "url_template": "https://dlive.tv/{username}",
+          "display_template": "dlive.tv/{username}",
+          "uses_at_prefix": false,
+          "example": "channel",
+          "min_length": 2,
+          "max_length": 100,
+          "reserved_handles": [
+            "p",
+            "login",
+            "signup",
+            "signin",
+            "logout",
+            "browse",
+            "search",
+            "settings",
+            "category",
+            "categories",
+            "following",
+            "terms",
+            "privacy",
+            "about",
+            "download"
+          ],
+          "extra_path_suffixes": [],
+          "strip_path_prefixes": []
+        },
+        "notes": {
+          "id": "Mendukung tautan kanal dlive.tv/<channel> dan VOD /p/<id>. Status siaran dicek otomatis.",
+          "en": "Supports dlive.tv/<channel> channel links and /p/<id> VOD links. Live status is checked automatically."
+        },
+        "sort_priority": 90
+      }
+    },
+    {
+      "slug": "vimeo",
+      "name": "Vimeo",
+      "plugin_name": "vimeo",
+      "icon_url": "https://www.google.com/s2/favicons?domain=vimeo.com&sz=128",
+      "accent_color": "#1AB7EA",
+      "domains": [
+        "vimeo.com",
+        "www.vimeo.com",
+        "player.vimeo.com"
+      ],
+      "url_hint": "https://vimeo.com/event/123456",
+      "url_examples": [
+        "https://vimeo.com/event/123456",
+        "https://vimeo.com/123456789"
+      ],
+      "supported_types": [
+        "live"
+      ],
+      "watch_url_strategy": {
+        "type": "exact",
+        "version": 1,
+        "suffix": null,
+        "template": null
+      },
+      "capabilities": {
+        "url_match": true,
+        "channel_resolve": true,
+        "metadata": true,
+        "live_check": true,
+        "extract": true,
+        "playback": false,
+        "auth_config": false
+      },
+      "has_reliable_offline_signal": false,
+      "config_schema": {
+        "schema_version": 1,
+        "fields": []
+      },
+      "notes": "Mendukung tautan acara atau video Vimeo (vimeo.com/event/<id> dan vimeo.com/<id>). Siaran berpassword belum didukung plugin.",
+      "client_meta": {
+        "schema_version": 1,
+        "channel_input": {
+          "mode": "url_only"
+        },
+        "notes": {
+          "id": "Mendukung tautan acara atau video Vimeo (vimeo.com/event/<id> dan vimeo.com/<id>). Siaran berpassword belum didukung plugin.",
+          "en": "Supports Vimeo event and video links (vimeo.com/event/<id> and vimeo.com/<id>). Password-protected streams are not supported by the plugin."
+        },
+        "sort_priority": 110
+      }
+    },
+    {
+      "slug": "showroom",
+      "name": "Showroom",
+      "plugin_name": "showroom",
+      "icon_url": "https://www.google.com/s2/favicons?domain=showroom-live.com&sz=128",
+      "accent_color": "#EC4899",
+      "domains": [
+        "showroom-live.com",
+        "www.showroom-live.com"
+      ],
+      "url_hint": "https://www.showroom-live.com/room/profile?room_id=123456",
+      "url_examples": [
+        "https://www.showroom-live.com/room/profile?room_id=123456"
+      ],
+      "supported_types": [
+        "live"
+      ],
+      "watch_url_strategy": {
+        "type": "exact",
+        "version": 1,
+        "suffix": null,
+        "template": null
+      },
+      "capabilities": {
+        "url_match": true,
+        "channel_resolve": true,
+        "metadata": true,
+        "live_check": true,
+        "extract": true,
+        "playback": false,
+        "auth_config": false
+      },
+      "has_reliable_offline_signal": false,
+      "config_schema": {
+        "schema_version": 1,
+        "fields": []
+      },
+      "notes": "Mendukung tautan ruang Showroom (room/profile?room_id=<id> dan slug room). Status siaran dicek otomatis.",
+      "client_meta": {
+        "schema_version": 1,
+        "channel_input": {
+          "mode": "url_only"
+        },
+        "notes": {
+          "id": "Mendukung tautan ruang Showroom (room/profile?room_id=<id> dan slug room). Status siaran dicek otomatis.",
+          "en": "Supports Showroom room links (room/profile?room_id=<id> and room slugs). Live status is checked automatically."
+        },
+        "sort_priority": 120
+      }
+    },
+    {
+      "slug": "picarto",
+      "name": "Picarto",
+      "plugin_name": "picarto",
+      "icon_url": "https://www.google.com/s2/favicons?domain=picarto.tv&sz=128",
+      "accent_color": "#FB7185",
+      "domains": [
+        "picarto.tv",
+        "www.picarto.tv"
+      ],
+      "url_hint": "https://picarto.tv/{username}",
+      "url_examples": [
+        "https://picarto.tv/creator",
+        "https://picarto.tv/creator/videos/12345"
+      ],
+      "supported_types": [
+        "live",
+        "channel"
+      ],
+      "watch_url_strategy": {
+        "type": "exact",
+        "version": 1,
+        "suffix": null,
+        "template": null
+      },
+      "capabilities": {
+        "url_match": true,
+        "channel_resolve": true,
+        "metadata": true,
+        "live_check": true,
+        "extract": true,
+        "playback": false,
+        "auth_config": false
+      },
+      "has_reliable_offline_signal": false,
+      "config_schema": {
+        "schema_version": 1,
+        "fields": []
+      },
+      "notes": "Mendukung tautan kanal picarto.tv/<channel>, /streampopout/<channel>/public, dan VOD /<channel>/videos/<id>. Status siaran dicek otomatis.",
+      "client_meta": {
+        "schema_version": 1,
+        "channel_input": {
+          "mode": "username",
+          "url_template": "https://picarto.tv/{username}",
+          "display_template": "picarto.tv/{username}",
+          "uses_at_prefix": false,
+          "example": "channel",
+          "min_length": 2,
+          "max_length": 100,
+          "reserved_handles": [
+            "streampopout",
+            "videopopout",
+            "videos",
+            "login",
+            "signup",
+            "search",
+            "category",
+            "categories",
+            "about",
+            "terms",
+            "privacy",
+            "contact",
+            "features",
+            "pricing"
+          ],
+          "extra_path_suffixes": [],
+          "strip_path_prefixes": []
+        },
+        "notes": {
+          "id": "Mendukung tautan kanal picarto.tv/<channel>, /streampopout/<channel>/public, dan VOD /<channel>/videos/<id>. Status siaran dicek otomatis.",
+          "en": "Supports picarto.tv/<channel> links, /streampopout/<channel>/public, and /<channel>/videos/<id> VOD links. Live status is checked automatically."
+        },
+        "sort_priority": 130
+      }
+    },
+    {
+      "slug": "openrectv",
+      "name": "OPENREC.tv",
+      "plugin_name": "openrectv",
+      "icon_url": "https://www.google.com/s2/favicons?domain=openrec.tv&sz=128",
+      "accent_color": "#38BDF8",
+      "domains": [
+        "openrec.tv",
+        "www.openrec.tv"
+      ],
+      "url_hint": "https://www.openrec.tv/live/example",
+      "url_examples": [
+        "https://www.openrec.tv/live/example",
+        "https://www.openrec.tv/movie/example"
+      ],
+      "supported_types": [
+        "live"
+      ],
+      "watch_url_strategy": {
+        "type": "exact",
+        "version": 1,
+        "suffix": null,
+        "template": null
+      },
+      "capabilities": {
+        "url_match": true,
+        "channel_resolve": true,
+        "metadata": true,
+        "live_check": true,
+        "extract": true,
+        "playback": false,
+        "auth_config": true
+      },
+      "has_reliable_offline_signal": false,
+      "config_schema": {
+        "schema_version": 1,
+        "fields": [
+          {
+            "key": "email",
+            "label": "Email Akun OPENREC (Opsional)",
+            "type": "text",
+            "required": false,
+            "secret": false,
+            "description": "Opsional. Isi bersama password akun OPENREC untuk membuka siaran yang memerlukan login."
+          },
+          {
+            "key": "password",
+            "label": "Password Akun OPENREC (Opsional)",
+            "type": "password",
+            "required": false,
+            "secret": true,
+            "description": "Opsional. Password akun OPENREC untuk siaran yang memerlukan login."
+          }
+        ]
+      },
+      "notes": "Mendukung tautan openrec.tv/live/<id> dan /movie/<id>. Akun OPENREC bersifat opsional untuk siaran member.",
+      "client_meta": {
+        "schema_version": 1,
+        "channel_input": {
+          "mode": "url_only"
+        },
+        "connection_hint": {
+          "id": "Masuk dengan akun OPENREC untuk siaran yang memerlukan login",
+          "en": "Sign in with an OPENREC account for streams that require login"
+        },
+        "notes": {
+          "id": "Mendukung tautan openrec.tv/live/<id> dan /movie/<id>. Akun OPENREC bersifat opsional untuk siaran member.",
+          "en": "Supports openrec.tv/live/<id> and /movie/<id> links. An OPENREC account is optional for member-only streams."
+        },
+        "sort_priority": 140
+      }
+    },
+    {
+      "slug": "pluto",
+      "name": "Pluto TV",
+      "plugin_name": "pluto",
+      "icon_url": "https://www.google.com/s2/favicons?domain=pluto.tv&sz=128",
+      "accent_color": "#F59E0B",
+      "domains": [
+        "pluto.tv",
+        "www.pluto.tv"
+      ],
+      "url_hint": "https://pluto.tv/en/live-tv/example-channel",
+      "url_examples": [
+        "https://pluto.tv/en/live-tv/example-channel",
+        "https://www.pluto.tv/en/on-demand/movies/example-movie"
+      ],
+      "supported_types": [
+        "live"
+      ],
+      "watch_url_strategy": {
+        "type": "exact",
+        "version": 1,
+        "suffix": null,
+        "template": null
+      },
+      "capabilities": {
+        "url_match": true,
+        "channel_resolve": true,
+        "metadata": true,
+        "live_check": true,
+        "extract": true,
+        "playback": false,
+        "auth_config": false
+      },
+      "has_reliable_offline_signal": false,
+      "config_schema": {
+        "schema_version": 1,
+        "fields": []
+      },
+      "notes": "Mendukung tautan live-tv serta on-demand episode/film Pluto TV. Ketersediaan channel tergantung region kamu.",
+      "client_meta": {
+        "schema_version": 1,
+        "channel_input": {
+          "mode": "url_only"
+        },
+        "notes": {
+          "id": "Mendukung tautan live-tv serta on-demand episode/film Pluto TV. Ketersediaan channel tergantung region kamu.",
+          "en": "Supports Pluto TV live-tv and on-demand episode/movie links. Availability depends on your region."
+        },
+        "sort_priority": 150
+      }
+    },
+    {
+      "slug": "nicolive",
+      "name": "Niconico Live",
+      "plugin_name": "nicolive",
+      "icon_url": "https://www.google.com/s2/favicons?domain=live.nicovideo.jp&sz=128",
+      "accent_color": "#F97316",
+      "domains": [
+        "live.nicovideo.jp",
+        "live1.nicovideo.jp",
+        "live2.nicovideo.jp"
+      ],
+      "url_hint": "https://live.nicovideo.jp/watch/lv123456",
+      "url_examples": [
+        "https://live.nicovideo.jp/watch/lv123456",
+        "https://live.nicovideo.jp/watch/co123456"
+      ],
+      "supported_types": [
+        "live"
+      ],
+      "watch_url_strategy": {
+        "type": "exact",
+        "version": 1,
+        "suffix": null,
+        "template": null
+      },
+      "capabilities": {
+        "url_match": true,
+        "channel_resolve": true,
+        "metadata": true,
+        "live_check": true,
+        "extract": true,
+        "playback": false,
+        "auth_config": true
+      },
+      "has_reliable_offline_signal": false,
+      "config_schema": {
+        "schema_version": 1,
+        "fields": [
+          {
+            "key": "email",
+            "label": "Email Akun Niconico (Opsional)",
+            "type": "text",
+            "required": false,
+            "secret": false,
+            "description": "Opsional. Email atau ID akun Niconico untuk siaran yang memerlukan login."
+          },
+          {
+            "key": "password",
+            "label": "Password Akun Niconico (Opsional)",
+            "type": "password",
+            "required": false,
+            "secret": true,
+            "description": "Opsional. Password akun Niconico; dipakai bersama email."
+          },
+          {
+            "key": "user_session",
+            "label": "User Session Niconico (Opsional)",
+            "type": "password",
+            "required": false,
+            "secret": true,
+            "description": "Opsional. Token user_session Niconico sebagai alternatif password."
+          },
+          {
+            "key": "purge_credentials",
+            "label": "Hapus Kredensial Tersimpan",
+            "type": "boolean",
+            "required": false,
+            "secret": false,
+            "description": "Opsional. Aktifkan untuk menghapus kredensial Niconico tersimpan sebelum mencoba ulang.",
+            "default": false
+          },
+          {
+            "key": "timeshift_offset",
+            "label": "Timeshift Offset (Opsional)",
+            "type": "text",
+            "required": false,
+            "secret": false,
+            "description": "Opsional. Offset timeshift, misalnya 00:10:00 atau 1h2m."
+          }
+        ]
+      },
+      "notes": "Mendukung tautan live.nicovideo.jp/watch/lv<id>, co<id>, dan user/<id>. Akun dan timeshift bersifat opsional untuk siaran tertentu.",
+      "client_meta": {
+        "schema_version": 1,
+        "channel_input": {
+          "mode": "url_only"
+        },
+        "connection_hint": {
+          "id": "Masuk dengan akun Niconico untuk siaran yang memerlukan login",
+          "en": "Sign in with a Niconico account for streams that require login"
+        },
+        "notes": {
+          "id": "Mendukung tautan live.nicovideo.jp/watch/lv<id>, co<id>, dan user/<id>. Akun dan timeshift bersifat opsional untuk siaran tertentu.",
+          "en": "Supports live.nicovideo.jp/watch/lv<id>, co<id>, and user/<id> links. Account credentials and timeshift are optional for certain streams."
+        },
+        "sort_priority": 160
+      }
+    },
+    {
+      "slug": "steam",
+      "name": "Steam Broadcast",
+      "plugin_name": "steam",
+      "icon_url": "https://www.google.com/s2/favicons?domain=steam.tv&sz=128",
+      "accent_color": "#64748B",
+      "domains": [
+        "steamcommunity.com",
+        "steam.tv"
+      ],
+      "url_hint": "https://steam.tv/{username}",
+      "url_examples": [
+        "https://steam.tv/streamer",
+        "https://steamcommunity.com/broadcast/watch/123456"
+      ],
+      "supported_types": [
+        "live",
+        "channel"
+      ],
+      "watch_url_strategy": {
+        "type": "exact",
+        "version": 1,
+        "suffix": null,
+        "template": null
+      },
+      "capabilities": {
+        "url_match": true,
+        "channel_resolve": true,
+        "metadata": true,
+        "live_check": true,
+        "extract": true,
+        "playback": false,
+        "auth_config": true
+      },
+      "has_reliable_offline_signal": false,
+      "config_schema": {
+        "schema_version": 1,
+        "fields": [
+          {
+            "key": "email",
+            "label": "Email Akun Steam (Opsional)",
+            "type": "text",
+            "required": false,
+            "secret": false,
+            "description": "Opsional. Email akun Steam untuk siaran teman atau privat."
+          },
+          {
+            "key": "password",
+            "label": "Password Akun Steam (Opsional)",
+            "type": "password",
+            "required": false,
+            "secret": true,
+            "description": "Opsional. Password akun Steam; dipakai bersama email."
+          }
+        ]
+      },
+      "notes": "Mendukung tautan steam.tv/<name> dan steamcommunity.com/broadcast/watch/<id>. Login Steam bersifat opsional untuk siaran teman/privat.",
+      "client_meta": {
+        "schema_version": 1,
+        "channel_input": {
+          "mode": "username",
+          "url_template": "https://steam.tv/{username}",
+          "display_template": "steam.tv/{username}",
+          "uses_at_prefix": false,
+          "example": "username",
+          "min_length": 2,
+          "max_length": 100,
+          "reserved_handles": [
+            "login",
+            "search",
+            "watch",
+            "broadcast"
+          ],
+          "extra_path_suffixes": [],
+          "strip_path_prefixes": []
+        },
+        "connection_hint": {
+          "id": "Masuk dengan akun Steam untuk siaran teman atau privat",
+          "en": "Sign in with a Steam account for friends or private broadcasts"
+        },
+        "notes": {
+          "id": "Mendukung tautan steam.tv/<name> dan steamcommunity.com/broadcast/watch/<id>. Login Steam bersifat opsional untuk siaran teman/privat.",
+          "en": "Supports steam.tv/<name> and steamcommunity.com/broadcast/watch/<id> links. Steam login is optional for friends/private broadcasts."
+        },
+        "sort_priority": 170
+      }
+    },
+    {
+      "slug": "abematv",
+      "name": "Abema TV",
+      "plugin_name": "abematv",
+      "icon_url": "https://www.google.com/s2/favicons?domain=abema.tv&sz=128",
+      "accent_color": "#EF4444",
+      "domains": [
+        "abema.tv"
+      ],
+      "url_hint": "https://abema.tv/now-on-air/example",
+      "url_examples": [
+        "https://abema.tv/now-on-air/abema-news",
+        "https://abema.tv/video/episode/90-1_s0_p1"
+      ],
+      "supported_types": [
+        "live"
+      ],
+      "watch_url_strategy": {
+        "type": "exact",
+        "version": 1,
+        "suffix": null,
+        "template": null
+      },
+      "capabilities": {
+        "url_match": true,
+        "channel_resolve": true,
+        "metadata": true,
+        "live_check": true,
+        "extract": true,
+        "playback": false,
+        "auth_config": false
+      },
+      "has_reliable_offline_signal": false,
+      "config_schema": {
+        "schema_version": 1,
+        "fields": []
+      },
+      "notes": "Mendukung tautan abema.tv/now-on-air/<channel>, /video/episode/<id>, dan /channels/<channel>/slots/<id>. Ketersediaan terbatas di Jepang dan sebagian konten dilindungi DRM.",
+      "client_meta": {
+        "schema_version": 1,
+        "channel_input": {
+          "mode": "url_only"
+        },
+        "notes": {
+          "id": "Mendukung tautan abema.tv/now-on-air/<channel>, /video/episode/<id>, dan /channels/<channel>/slots/<id>. Ketersediaan terbatas di Jepang dan sebagian konten dilindungi DRM.",
+          "en": "Supports abema.tv/now-on-air/<channel>, /video/episode/<id>, and /channels/<channel>/slots/<id> links. Availability is limited to Japan and some titles are DRM-protected."
+        },
+        "sort_priority": 180
+      }
+    },
+    {
+      "slug": "okru",
+      "name": "OK.ru",
+      "plugin_name": "okru",
+      "icon_url": "https://www.google.com/s2/favicons?domain=ok.ru&sz=128",
+      "accent_color": "#FB923C",
+      "domains": [
+        "ok.ru",
+        "www.ok.ru",
+        "m.ok.ru",
+        "mobile.ok.ru"
+      ],
+      "url_hint": "https://ok.ru/{username}",
+      "url_examples": [
+        "https://ok.ru/example",
+        "https://ok.ru/video/123456"
+      ],
+      "supported_types": [
+        "live",
+        "channel"
+      ],
+      "watch_url_strategy": {
+        "type": "exact",
+        "version": 1,
+        "suffix": null,
+        "template": null
+      },
+      "capabilities": {
+        "url_match": true,
+        "channel_resolve": true,
+        "metadata": true,
+        "live_check": true,
+        "extract": true,
+        "playback": false,
+        "auth_config": false
+      },
+      "has_reliable_offline_signal": false,
+      "config_schema": {
+        "schema_version": 1,
+        "fields": []
+      },
+      "notes": "Mendukung tautan ok.ru/<page>, /video/<id>, dan /live/<id> (termasuk host mobile). Status siaran dicek otomatis.",
+      "client_meta": {
+        "schema_version": 1,
+        "channel_input": {
+          "mode": "username",
+          "url_template": "https://ok.ru/{username}",
+          "display_template": "ok.ru/{username}",
+          "uses_at_prefix": false,
+          "example": "username",
+          "min_length": 2,
+          "max_length": 100,
+          "reserved_handles": [
+            "video",
+            "live",
+            "login",
+            "signup",
+            "search",
+            "settings",
+            "messages",
+            "friends",
+            "groups",
+            "games",
+            "help",
+            "about",
+            "apps",
+            "music",
+            "events",
+            "market"
+          ],
+          "extra_path_suffixes": [],
+          "strip_path_prefixes": []
+        },
+        "notes": {
+          "id": "Mendukung tautan ok.ru/<page>, /video/<id>, dan /live/<id> (termasuk host mobile). Status siaran dicek otomatis.",
+          "en": "Supports ok.ru/<page>, /video/<id>, and /live/<id> links (including mobile hosts). Live status is checked automatically."
+        },
+        "sort_priority": 190
+      }
+    },
+    {
+      "slug": "vk",
+      "name": "VK",
+      "plugin_name": "vk",
+      "icon_url": "https://www.google.com/s2/favicons?domain=vk.com&sz=128",
+      "accent_color": "#3B82F6",
+      "domains": [
+        "vk.com",
+        "www.vk.com",
+        "m.vk.com",
+        "vk.ru",
+        "www.vk.ru",
+        "m.vk.ru"
+      ],
+      "url_hint": "https://vk.com/video-123456_789012",
+      "url_examples": [
+        "https://vk.com/video-123456_789012",
+        "https://vk.com/example"
+      ],
+      "supported_types": [
+        "live"
+      ],
+      "watch_url_strategy": {
+        "type": "exact",
+        "version": 1,
+        "suffix": null,
+        "template": null
+      },
+      "capabilities": {
+        "url_match": true,
+        "channel_resolve": true,
+        "metadata": true,
+        "live_check": true,
+        "extract": true,
+        "playback": false,
+        "auth_config": false
+      },
+      "has_reliable_offline_signal": false,
+      "config_schema": {
+        "schema_version": 1,
+        "fields": []
+      },
+      "notes": "Mendukung tautan video VK (vk.com/video<id>) dan halaman komunitas (vk.com atau vk.ru). Tautan video langsung paling andal; halaman komunitas bersifat best-effort.",
+      "client_meta": {
+        "schema_version": 1,
+        "channel_input": {
+          "mode": "url_only"
+        },
+        "notes": {
+          "id": "Mendukung tautan video VK (vk.com/video<id>) dan halaman komunitas (vk.com atau vk.ru). Tautan video langsung paling andal; halaman komunitas bersifat best-effort.",
+          "en": "Supports VK video links (vk.com/video<id>) and community pages (vk.com or vk.ru). Direct video URLs are the most reliable; page resolution is best-effort."
+        },
+        "sort_priority": 200
+      }
+    },
+    {
+      "slug": "douyin",
+      "name": "Douyin Live",
+      "plugin_name": "douyin",
+      "icon_url": "https://www.google.com/s2/favicons?domain=live.douyin.com&sz=128",
+      "accent_color": "#FE2C55",
+      "domains": [
+        "douyin.com",
+        "live.douyin.com"
+      ],
+      "url_hint": "https://live.douyin.com/123456789",
+      "url_examples": [
+        "https://live.douyin.com/123456789"
+      ],
+      "supported_types": [
+        "live"
+      ],
+      "watch_url_strategy": {
+        "type": "exact",
+        "version": 1,
+        "suffix": null,
+        "template": null
+      },
+      "capabilities": {
+        "url_match": true,
+        "channel_resolve": true,
+        "metadata": true,
+        "live_check": true,
+        "extract": true,
+        "playback": false,
+        "auth_config": false
+      },
+      "has_reliable_offline_signal": false,
+      "config_schema": {
+        "schema_version": 1,
+        "fields": []
+      },
+      "notes": "Mendukung tautan live.douyin.com/<room_id>. Ketersediaan geo-restricted dan dapat terpengaruh pemeriksaan anti-bot.",
+      "client_meta": {
+        "schema_version": 1,
+        "channel_input": {
+          "mode": "url_only"
+        },
+        "notes": {
+          "id": "Mendukung tautan live.douyin.com/<room_id>. Ketersediaan geo-restricted dan dapat terpengaruh pemeriksaan anti-bot.",
+          "en": "Supports live.douyin.com/<room_id> links. Availability is geo-restricted and may be affected by anti-bot checks."
+        },
+        "sort_priority": 210
+      }
+    },
+    {
+      "slug": "douyu",
+      "name": "Douyu",
+      "plugin_name": "douyu",
+      "icon_url": "https://www.google.com/s2/favicons?domain=douyu.com&sz=128",
+      "accent_color": "#FF6A00",
+      "domains": [
+        "douyu.com",
+        "www.douyu.com"
+      ],
+      "url_hint": "https://www.douyu.com/123456",
+      "url_examples": [
+        "https://www.douyu.com/123456",
+        "https://www.douyu.com/topic/123456"
+      ],
+      "supported_types": [
+        "live"
+      ],
+      "watch_url_strategy": {
+        "type": "exact",
+        "version": 1,
+        "suffix": null,
+        "template": null
+      },
+      "capabilities": {
+        "url_match": true,
+        "channel_resolve": true,
+        "metadata": true,
+        "live_check": true,
+        "extract": true,
+        "playback": false,
+        "auth_config": false
+      },
+      "has_reliable_offline_signal": false,
+      "config_schema": {
+        "schema_version": 1,
+        "fields": []
+      },
+      "notes": "Mendukung tautan douyu.com/<room_id> dan /topic/<room_id>. Ketersediaan geo-restricted dan dapat terpengaruh pemeriksaan anti-bot.",
+      "client_meta": {
+        "schema_version": 1,
+        "channel_input": {
+          "mode": "url_only"
+        },
+        "notes": {
+          "id": "Mendukung tautan douyu.com/<room_id> dan /topic/<room_id>. Ketersediaan geo-restricted dan dapat terpengaruh pemeriksaan anti-bot.",
+          "en": "Supports douyu.com/<room_id> and /topic/<room_id> links. Availability is geo-restricted and may be affected by anti-bot checks."
+        },
+        "sort_priority": 220
+      }
+    },
+    {
+      "slug": "huya",
+      "name": "Huya Live",
+      "plugin_name": "huya",
+      "icon_url": "https://www.google.com/s2/favicons?domain=huya.com&sz=128",
+      "accent_color": "#FACC15",
+      "domains": [
+        "huya.com",
+        "www.huya.com"
+      ],
+      "url_hint": "https://www.huya.com/{username}",
+      "url_examples": [
+        "https://www.huya.com/example",
+        "https://huya.com/example"
+      ],
+      "supported_types": [
+        "live",
+        "channel"
+      ],
+      "watch_url_strategy": {
+        "type": "exact",
+        "version": 1,
+        "suffix": null,
+        "template": null
+      },
+      "capabilities": {
+        "url_match": true,
+        "channel_resolve": true,
+        "metadata": true,
+        "live_check": true,
+        "extract": true,
+        "playback": false,
+        "auth_config": false
+      },
+      "has_reliable_offline_signal": false,
+      "config_schema": {
+        "schema_version": 1,
+        "fields": []
+      },
+      "notes": "Mendukung tautan huya.com/<channel>. Ketersediaan geo-restricted dan dapat terpengaruh pemeriksaan anti-bot.",
+      "client_meta": {
+        "schema_version": 1,
+        "channel_input": {
+          "mode": "username",
+          "url_template": "https://www.huya.com/{username}",
+          "display_template": "huya.com/{username}",
+          "uses_at_prefix": false,
+          "example": "channel",
+          "min_length": 2,
+          "max_length": 100,
+          "reserved_handles": [
+            "login",
+            "search",
+            "register",
+            "help",
+            "about",
+            "terms",
+            "privacy",
+            "category",
+            "categories",
+            "game",
+            "games"
+          ],
+          "extra_path_suffixes": [],
+          "strip_path_prefixes": []
+        },
+        "notes": {
+          "id": "Mendukung tautan huya.com/<channel>. Ketersediaan geo-restricted dan dapat terpengaruh pemeriksaan anti-bot.",
+          "en": "Supports huya.com/<channel> links. Availability is geo-restricted and may be affected by anti-bot checks."
+        },
+        "sort_priority": 230
+      }
+    },
+    {
+      "slug": "mixcloud",
+      "name": "Mixcloud Live",
+      "plugin_name": "mixcloud",
+      "icon_url": "https://www.google.com/s2/favicons?domain=mixcloud.com&sz=128",
+      "accent_color": "#5000FF",
+      "domains": [
+        "mixcloud.com",
+        "www.mixcloud.com"
+      ],
+      "url_hint": "https://www.mixcloud.com/live/{username}",
+      "url_examples": [
+        "https://www.mixcloud.com/live/example"
+      ],
+      "supported_types": [
+        "live",
+        "channel"
+      ],
+      "watch_url_strategy": {
+        "type": "exact",
+        "version": 1,
+        "suffix": null,
+        "template": null
+      },
+      "capabilities": {
+        "url_match": true,
+        "channel_resolve": true,
+        "metadata": true,
+        "live_check": true,
+        "extract": true,
+        "playback": false,
+        "auth_config": false
+      },
+      "has_reliable_offline_signal": false,
+      "config_schema": {
+        "schema_version": 1,
+        "fields": []
+      },
+      "notes": "Mendukung tautan mixcloud.com/live/<user>. Mixcloud Live hanya audio.",
+      "client_meta": {
+        "schema_version": 1,
+        "channel_input": {
+          "mode": "username",
+          "url_template": "https://www.mixcloud.com/live/{username}",
+          "display_template": "mixcloud.com/live/{username}",
+          "uses_at_prefix": false,
+          "example": "username",
+          "min_length": 2,
+          "max_length": 100,
+          "reserved_handles": [],
+          "extra_path_suffixes": [],
+          "strip_path_prefixes": []
+        },
+        "notes": {
+          "id": "Mendukung tautan mixcloud.com/live/<user>. Mixcloud Live hanya audio.",
+          "en": "Supports mixcloud.com/live/<user> links. Mixcloud Live is audio-only."
+        },
+        "sort_priority": 240
+      }
     }
   ]
 }

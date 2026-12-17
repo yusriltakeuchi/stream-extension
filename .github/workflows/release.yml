@@ -57,6 +57,79 @@ jobs:
             printf '%s\n' "${INPUT_NOTES}" > "$NOTES_FILE"
           else
             case "$TAG" in
+              v1.7.0)
+                cat << 'EOF' > "$NOTES_FILE"
+          ## What's Changed in v1.7.0
+
+          ### Wave 3 Completed — Remaining 10 Providers (Backend + Engine + Manifest)
+          - Added **Pluto TV** (`pluto`), **Niconico Live** (`nicolive`), **Steam Broadcast** (`steam`), **Abema TV** (`abematv`), **OK.ru** (`okru`), **VK** (`vk`), **Douyin Live** (`douyin`), **Douyu** (`douyu`), **Huya Live** (`huya`), and **Mixcloud Live** (`mixcloud`) provider entries with full legacy fields and matching `client_meta`.
+          - `url_only` providers: `pluto`, `nicolive`, `abematv`, `vk`, `douyin`, `douyu` (full URLs without `{username}` in `url_hint`).
+          - Username-input providers: `steam` (`https://steam.tv/{username}`), `okru` (`https://ok.ru/{username}`), `huya` (`https://www.huya.com/{username}`), `mixcloud` (`https://www.mixcloud.com/live/{username}`).
+          - Optional account schemas: `nicolive` (`email`, `password`, `user_session`, `purge_credentials`, `timeshift_offset`) and `steam` (`email`, `password`), with sensitive fields masked.
+          - Each new entry keeps backward-compatible legacy fields (`url_hint`, string `notes`, `config_schema`, capabilities, domains) while localized UI text lives in `client_meta` (`id`/`en`).
+          - **Manifest Version Bump**: Bumped `version` from `1.6.0` to `1.7.0` (`updated_at`: `2026-12-17T17:30:00Z`).
+
+          **Full Changelog**: https://github.com/yusriltakeuchi/stream-extension/compare/v1.6.0...v1.7.0
+          EOF
+                ;;
+              v1.6.0)
+                cat << 'EOF' > "$NOTES_FILE"
+          ## What's Changed in v1.6.0
+
+          ### Wave 3 Providers Added (Backend + Engine + Manifest)
+          - Added **Showroom** (`showroom`), **Picarto** (`picarto`), and **OPENREC.tv** (`openrectv`) provider entries with full legacy fields and matching `client_meta`.
+          - **Showroom**: full room URLs (`showroom-live.com/room/profile?room_id=<id>` and room slugs) with `channel_input.mode = "url_only"`; no connection fields required.
+          - **Picarto**: creator channel links (`picarto.tv/<channel>`), popout links, and `/videos/<id>` VOD URLs; dynamic username input via `https://picarto.tv/{username}`; no connection fields required.
+          - **OPENREC.tv**: live/movie URLs (`openrec.tv/live/<id>`, `/movie/<id>`) with `channel_input.mode = "url_only"` and optional `email`/`password` account fields for member-only streams.
+          - Each new entry preserves backward-compatible legacy fields (`url_hint`, string `notes`, `config_schema`, capabilities, domains) while localized UI text lives in `client_meta` (`id`/`en`).
+          - **Manifest Version Bump**: Bumped `version` from `1.5.0` to `1.6.0` (`updated_at`: `2026-12-17T16:30:00Z`).
+
+          **Full Changelog**: https://github.com/yusriltakeuchi/stream-extension/compare/v1.5.0...v1.6.0
+          EOF
+                ;;
+              v1.5.0)
+                cat << 'EOF' > "$NOTES_FILE"
+          ## What's Changed in v1.5.0
+
+          ### Wave 2 Providers Added (Backend + Engine + Manifest)
+          - Added **VK Video Live** (`vkvideolive`), **DLive** (`dlive`), and **Vimeo** (`vimeo`) provider entries with full legacy fields and matching `client_meta`.
+          - **VK Video Live**: `live.vkvideo.ru`, `live.vkplay.ru`, and `vkplay.live` links; dynamic username input via `https://live.vkvideo.ru/{username}`; no connection fields required.
+          - **DLive**: `dlive.tv/<channel>` channel links plus `/p/<id>` VOD URLs; dynamic username input via `https://dlive.tv/{username}`; no connection fields required.
+          - **Vimeo**: full event/video URLs (`vimeo.com/event/<id>`, `vimeo.com/<id>`, `player.vimeo.com/video/<id>`) with `channel_input.mode = "url_only"` because Vimeo has no username channel model; password-protected streams remain unsupported by the plugin.
+          - Each new entry preserves backward-compatible legacy fields (`url_hint`, string `notes`, `config_schema`, capabilities, domains) while localized UI text lives in `client_meta` (`id`/`en`).
+          - **Manifest Version Bump**: Bumped `version` from `1.4.0` to `1.5.0` (`updated_at`: `2026-12-17T15:00:00Z`).
+
+          **Full Changelog**: https://github.com/yusriltakeuchi/stream-extension/compare/v1.4.0...v1.5.0
+          EOF
+                ;;
+              v1.4.0)
+                cat << 'EOF' > "$NOTES_FILE"
+          ## What's Changed in v1.4.0
+
+          ### Wave 1 Providers Added (Backend + Engine + Manifest)
+          - Added **SOOP** (`soop`), **Dailymotion** (`dailymotion`), and **TwitCasting** (`twitcasting`) provider entries with full legacy fields and matching `client_meta`.
+          - **SOOP**: `play.sooplive.com` / `play.sooplive.co.kr` / `play.afreecatv.com` links; optional `username`, `password`, and `stream_password` config fields; dynamic username input via `https://play.sooplive.com/{username}`.
+          - **Dailymotion**: profile links plus `/live/<id>`, `/video/<id>`, and `lequipe.fr/tv` pages; no connection fields required.
+          - **TwitCasting**: `twitcasting.tv/<channel>` links; optional `password` field for locked streams; dynamic username input.
+          - Each new entry preserves backward-compatible legacy fields (`url_hint` with `{username}`, string `notes`, `config_schema`, capabilities, domains) while localized UI text lives in `client_meta` (`id`/`en`).
+          - **Manifest Version Bump**: Bumped `version` from `1.3.0` to `1.4.0` (`updated_at`: `2026-12-17T14:00:00Z`).
+
+          **Full Changelog**: https://github.com/yusriltakeuchi/stream-extension/compare/v1.3.0...v1.4.0
+          EOF
+                ;;
+              v1.3.0)
+                cat << 'EOF' > "$NOTES_FILE"
+          ## What's Changed in v1.3.0
+
+          ### Dynamic `client_meta` Metadata (Additive, Production-Safe)
+          - Added optional `client_meta` (`schema_version: 1`) to all 10 existing providers with dynamic `channel_input`, localized `connection_hint`/`notes` (`id`/`en`), and `sort_priority`.
+          - All legacy fields (`notes` string, `url_hint`, `config_schema`, capabilities, domains, etc.) remain unchanged for full backward compatibility with production mobile/backend builds.
+          - Existing backends that do not know `client_meta` safely ignore the new field; no new providers were added in this release.
+          - **Manifest Version Bump**: Bumped `version` from `1.2.1` to `1.3.0` (`updated_at`: `2026-12-17T12:00:00Z`).
+
+          **Full Changelog**: https://github.com/yusriltakeuchi/stream-extension/compare/v1.2.1...v1.3.0
+          EOF
+                ;;
               v1.2.1)
                 cat << 'EOF' > "$NOTES_FILE"
           ## What's Changed in v1.2.1
