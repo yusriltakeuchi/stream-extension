@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "org.streamext.community-resolver-pack",
   "name": "Community Multi-Platform Pack",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "Community directory of live stream platform sources.",
   "maintainer": "community",
   "icon_url": "https://www.google.com/s2/favicons?domain=youtube.com&sz=128",
@@ -17,7 +17,7 @@
     "configuration_required": false
   },
   "refresh_interval_hours": 24,
-  "updated_at": "2026-12-17T17:30:00Z",
+  "updated_at": "2026-12-18T07:06:56Z",
   "resolver": {
     "type": "tuner_backend",
     "endpoint_base_url": "https://api.tuner.web.id/api/v1",
@@ -360,7 +360,7 @@
     },
     {
       "slug": "tiktok",
-      "name": "TikTok",
+      "name": "TikTok LIVE",
       "plugin_name": "tiktok",
       "icon_url": "https://www.google.com/s2/favicons?domain=tiktok.com&sz=128",
       "accent_color": "#E3E3DF",
@@ -392,7 +392,7 @@
         "schema_version": 1,
         "fields": []
       },
-      "notes": "Menambahkan /live saat mengecek status dan mengambil stream. Varian H.264 lebih stabil pada sebagian decoder.",
+      "notes": "Status siaran dicek otomatis melalui halaman /live. Pilih kualitas H.264 jika video terasa patah-patah.",
       "client_meta": {
         "schema_version": 1,
         "channel_input": {
@@ -551,11 +551,11 @@
             "type": "password",
             "required": false,
             "secret": true,
-            "description": "Tempel header Cookie sesi bigo.tv."
+            "description": "Tempel header Cookie sesi bigo.tv atau gunakan tombol Login lewat Browser."
           }
         ]
       },
-      "notes": "Mendukung tautan profil Bigo Live. Hubungkan Cookie Bigo Live di menu Koneksi jika siaran memerlukan login.",
+      "notes": "Mendukung tautan profil Bigo Live. Hubungkan sesi akun atau Cookie Bigo Live di menu Koneksi jika siaran memerlukan login.",
       "client_meta": {
         "schema_version": 1,
         "channel_input": {
@@ -640,7 +640,7 @@
             "type": "password",
             "required": false,
             "secret": true,
-            "description": "Tempel header Cookie sesi vidio.com."
+            "description": "Tempel header Cookie sesi vidio.com atau gunakan tombol Login lewat Browser."
           },
           {
             "key": "x_user_token",
@@ -652,7 +652,7 @@
           }
         ]
       },
-      "notes": "Gunakan tautan siaran langsung dengan format /live/<id>-<nama>. Hubungkan Cookie Vidio di menu Koneksi untuk siaran yang memerlukan login.",
+      "notes": "Gunakan tautan siaran langsung dengan format /live/<id>-<nama>. Hubungkan sesi akun atau Cookie Vidio di menu Koneksi untuk siaran yang memerlukan login.",
       "client_meta": {
         "schema_version": 1,
         "channel_input": {
@@ -1140,83 +1140,6 @@
       }
     },
     {
-      "slug": "dlive",
-      "name": "DLive",
-      "plugin_name": "dlive",
-      "icon_url": "https://www.google.com/s2/favicons?domain=dlive.tv&sz=128",
-      "accent_color": "#FACC15",
-      "domains": [
-        "dlive.tv",
-        "www.dlive.tv"
-      ],
-      "url_hint": "https://dlive.tv/{username}",
-      "url_examples": [
-        "https://dlive.tv/streamer",
-        "https://dlive.tv/p/abc123"
-      ],
-      "supported_types": [
-        "live",
-        "channel"
-      ],
-      "watch_url_strategy": {
-        "type": "exact",
-        "version": 1,
-        "suffix": null,
-        "template": null
-      },
-      "capabilities": {
-        "url_match": true,
-        "channel_resolve": true,
-        "metadata": true,
-        "live_check": true,
-        "extract": true,
-        "playback": false,
-        "auth_config": false
-      },
-      "has_reliable_offline_signal": false,
-      "config_schema": {
-        "schema_version": 1,
-        "fields": []
-      },
-      "notes": "Mendukung tautan kanal dlive.tv/<channel> dan VOD /p/<id>. Status siaran dicek otomatis.",
-      "client_meta": {
-        "schema_version": 1,
-        "channel_input": {
-          "mode": "username",
-          "url_template": "https://dlive.tv/{username}",
-          "display_template": "dlive.tv/{username}",
-          "uses_at_prefix": false,
-          "example": "channel",
-          "min_length": 2,
-          "max_length": 100,
-          "reserved_handles": [
-            "p",
-            "login",
-            "signup",
-            "signin",
-            "logout",
-            "browse",
-            "search",
-            "settings",
-            "category",
-            "categories",
-            "following",
-            "terms",
-            "privacy",
-            "about",
-            "download"
-          ],
-          "extra_path_suffixes": [],
-          "strip_path_prefixes": []
-        },
-        "notes": {
-          "id": "Mendukung tautan kanal dlive.tv/<channel> dan VOD /p/<id>. Status siaran dicek otomatis.",
-          "en": "Supports dlive.tv/<channel> channel links and /p/<id> VOD links. Live status is checked automatically."
-        },
-        "sort_priority": 90
-      }
-    },
-    {
       "slug": "vimeo",
       "name": "Vimeo",
       "plugin_name": "vimeo",
@@ -1526,11 +1449,13 @@
       "domains": [
         "live.nicovideo.jp",
         "live1.nicovideo.jp",
-        "live2.nicovideo.jp"
+        "live2.nicovideo.jp",
+        "sp.live.nicovideo.jp"
       ],
       "url_hint": "https://live.nicovideo.jp/watch/lv123456",
       "url_examples": [
         "https://live.nicovideo.jp/watch/lv123456",
+        "https://sp.live.nicovideo.jp/watch/lv352037879?ref=SpTopPage-RookieProgramListSection-ProgramCard",
         "https://live.nicovideo.jp/watch/co123456"
       ],
       "supported_types": [
@@ -1585,8 +1510,8 @@
             "type": "boolean",
             "required": false,
             "secret": false,
-            "description": "Opsional. Aktifkan untuk menghapus kredensial Niconico tersimpan sebelum mencoba ulang.",
-            "default": false
+            "default": false,
+            "description": "Opsional. Aktifkan untuk menghapus kredensial Niconico tersimpan sebelum mencoba ulang."
           },
           {
             "key": "timeshift_offset",
@@ -1598,7 +1523,7 @@
           }
         ]
       },
-      "notes": "Mendukung tautan live.nicovideo.jp/watch/lv<id>, co<id>, dan user/<id>. Akun dan timeshift bersifat opsional untuk siaran tertentu.",
+      "notes": "Mendukung tautan live.nicovideo.jp/watch/lv<id>, sp.live.nicovideo.jp/watch/lv<id>, co<id>, dan user/<id>. Akun dan timeshift bersifat opsional untuk siaran tertentu.",
       "client_meta": {
         "schema_version": 1,
         "channel_input": {
@@ -1609,8 +1534,8 @@
           "en": "Sign in with a Niconico account for streams that require login"
         },
         "notes": {
-          "id": "Mendukung tautan live.nicovideo.jp/watch/lv<id>, co<id>, dan user/<id>. Akun dan timeshift bersifat opsional untuk siaran tertentu.",
-          "en": "Supports live.nicovideo.jp/watch/lv<id>, co<id>, and user/<id> links. Account credentials and timeshift are optional for certain streams."
+          "id": "Mendukung tautan live.nicovideo.jp/watch/lv<id>, sp.live.nicovideo.jp/watch/lv<id>, co<id>, dan user/<id>. Akun dan timeshift bersifat opsional untuk siaran tertentu.",
+          "en": "Supports live.nicovideo.jp/watch/lv<id>, sp.live.nicovideo.jp/watch/lv<id>, co<id>, and user/<id> links. Account credentials and timeshift are optional for certain streams."
         },
         "sort_priority": 160
       }
@@ -1623,12 +1548,13 @@
       "accent_color": "#64748B",
       "domains": [
         "steamcommunity.com",
+        "www.steamcommunity.com",
         "steam.tv"
       ],
-      "url_hint": "https://steam.tv/{username}",
+      "url_hint": "https://steamcommunity.com/broadcast/watch/{username}",
       "url_examples": [
-        "https://steam.tv/streamer",
-        "https://steamcommunity.com/broadcast/watch/123456"
+        "https://steamcommunity.com/broadcast/watch/76561199558810332",
+        "https://steam.tv/streamer"
       ],
       "supported_types": [
         "live",
@@ -1671,15 +1597,15 @@
           }
         ]
       },
-      "notes": "Mendukung tautan steam.tv/<name> dan steamcommunity.com/broadcast/watch/<id>. Login Steam bersifat opsional untuk siaran teman/privat.",
+      "notes": "Mendukung tautan steamcommunity.com/broadcast/watch/<username> dan steam.tv/<name>. Bagian akhir URL steamcommunity adalah username Steam. Login Steam bersifat opsional untuk siaran teman/privat.",
       "client_meta": {
         "schema_version": 1,
         "channel_input": {
           "mode": "username",
-          "url_template": "https://steam.tv/{username}",
-          "display_template": "steam.tv/{username}",
+          "url_template": "https://steamcommunity.com/broadcast/watch/{username}",
+          "display_template": "steamcommunity.com/broadcast/watch/{username}",
           "uses_at_prefix": false,
-          "example": "username",
+          "example": "76561199558810332",
           "min_length": 2,
           "max_length": 100,
           "reserved_handles": [
@@ -1696,8 +1622,8 @@
           "en": "Sign in with a Steam account for friends or private broadcasts"
         },
         "notes": {
-          "id": "Mendukung tautan steam.tv/<name> dan steamcommunity.com/broadcast/watch/<id>. Login Steam bersifat opsional untuk siaran teman/privat.",
-          "en": "Supports steam.tv/<name> and steamcommunity.com/broadcast/watch/<id> links. Steam login is optional for friends/private broadcasts."
+          "id": "Mendukung tautan steamcommunity.com/broadcast/watch/<username> dan steam.tv/<name>. Bagian akhir URL steamcommunity adalah username Steam. Login Steam bersifat opsional untuk siaran teman/privat.",
+          "en": "Supports steamcommunity.com/broadcast/watch/<username> and steam.tv/<name> links. The last URL segment is the Steam username. Steam login is optional for friends/private broadcasts."
         },
         "sort_priority": 170
       }
@@ -1836,20 +1762,20 @@
       "slug": "vk",
       "name": "VK",
       "plugin_name": "vk",
-      "icon_url": "https://www.google.com/s2/favicons?domain=vk.com&sz=128",
+      "icon_url": "https://www.google.com/s2/favicons?domain=vk.ru&sz=128",
       "accent_color": "#3B82F6",
       "domains": [
-        "vk.com",
-        "www.vk.com",
-        "m.vk.com",
         "vk.ru",
         "www.vk.ru",
-        "m.vk.ru"
+        "m.vk.ru",
+        "vk.com",
+        "www.vk.com",
+        "m.vk.com"
       ],
-      "url_hint": "https://vk.com/video-123456_789012",
+      "url_hint": "https://vk.ru/video-123456_789012",
       "url_examples": [
-        "https://vk.com/video-123456_789012",
-        "https://vk.com/example"
+        "https://vk.ru/video-123456_789012",
+        "https://vk.ru/example"
       ],
       "supported_types": [
         "live"
@@ -1874,15 +1800,15 @@
         "schema_version": 1,
         "fields": []
       },
-      "notes": "Mendukung tautan video VK (vk.com/video<id>) dan halaman komunitas (vk.com atau vk.ru). Tautan video langsung paling andal; halaman komunitas bersifat best-effort.",
+      "notes": "Mendukung tautan video VK (vk.ru/video<id>) dan halaman komunitas vk.ru. Tautan vk.com lama tetap diterima dan diarahkan ke vk.ru. Tautan video langsung paling andal; halaman komunitas bersifat best-effort.",
       "client_meta": {
         "schema_version": 1,
         "channel_input": {
           "mode": "url_only"
         },
         "notes": {
-          "id": "Mendukung tautan video VK (vk.com/video<id>) dan halaman komunitas (vk.com atau vk.ru). Tautan video langsung paling andal; halaman komunitas bersifat best-effort.",
-          "en": "Supports VK video links (vk.com/video<id>) and community pages (vk.com or vk.ru). Direct video URLs are the most reliable; page resolution is best-effort."
+          "id": "Mendukung tautan video VK (vk.ru/video<id>) dan halaman komunitas vk.ru. Tautan vk.com lama tetap diterima dan diarahkan ke vk.ru. Tautan video langsung paling andal; halaman komunitas bersifat best-effort.",
+          "en": "Supports VK video links (vk.ru/video<id>) and vk.ru community pages. Legacy vk.com links are still accepted and redirected to vk.ru. Direct video URLs are the most reliable; page resolution is best-effort."
         },
         "sort_priority": 200
       }

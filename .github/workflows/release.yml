@@ -57,6 +57,21 @@ jobs:
             printf '%s\n' "${INPUT_NOTES}" > "$NOTES_FILE"
           else
             case "$TAG" in
+              v1.8.0)
+                cat << 'EOF' > "$NOTES_FILE"
+          ## What's Changed in v1.8.0
+
+          ### Provider Metadata and Cleanup Update
+          - Removed **DLive** (`dlive`) from the manifest because the live service has shut down. The pack now contains **28** active creator live providers.
+          - **VK (`vk`)**: Canonical URL, icon, examples, notes, and `client_meta` now use **`vk.ru`**; legacy **`vk.com`** links remain accepted in domains and notes.
+          - **Niconico Live (`nicolive`)**: Added **`sp.live.nicovideo.jp`** domain support, SP watch URL example, and updated metadata for SP live links and relay-backed playback credentials.
+          - **Steam Broadcast (`steam`)**: Added **`www.steamcommunity.com`**, updated canonical input to **`https://steamcommunity.com/broadcast/watch/{username}`**, and documented that the final URL segment is the Steam username.
+          - Aligned **TikTok LIVE**, **Bigo Live**, and **Vidio** names/notes/config-schema hints with backend provider metadata.
+          - **Manifest Version Bump**: Bumped `version` from `1.7.0` to `1.8.0` (`updated_at`: latest UTC timestamp).
+
+          **Full Changelog**: https://github.com/yusriltakeuchi/stream-extension/compare/v1.7.0...v1.8.0
+          EOF
+                ;;
               v1.7.0)
                 cat << 'EOF' > "$NOTES_FILE"
           ## What's Changed in v1.7.0
